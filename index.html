@@ -6,32 +6,37 @@
 <title>Ontario G1 practice quiz</title>
 <meta name="claude:search" content="An interactive practice quiz for the Ontario G1 driver's knowledge test, with 77 traffic sign questions and 123 rules of the road questions. Each sign question shows the actual sign image. Answer multiple-choice questions with instant feedback, review missed questions, browse a searchable answer list, and study a memory cheat sheet of key numbers, penalties and sign shapes. Styled like road signs on asphalt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@800&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#17191c);--card:light-dark(#fff,#23262b);--ink:light-dark(#16181b,#f1f1ee);--mute:light-dark(#5d6168,#a4a8ae);--line:light-dark(#dcd8cc,#363a40);--y:#ffc72c;--road:#24272b;--red:#d7262e;--grn:#0a7a3d;--blu:#1756a8;--ok:light-dark(#0a7a3d,#4fd18b);--bad:light-dark(#c4202a,#ff6b6b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
 header{background:var(--road);color:#fff;padding:18px max(4vw,16px) 0;position:relative}
 header::after{content:"";display:block;height:6px;margin-inline:calc(-1*max(4vw,16px));background:repeating-linear-gradient(90deg,var(--y) 0 48px,transparent 48px 80px)}
-.top{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-bottom:16px}
-h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0;font-weight:800}
-h1 small{display:block;font-size:15px;font-weight:400;color:#c9ccd1;margin-top:6px}
+.top{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;padding-bottom:16px}
+h1{font:800 clamp(28px,4.5vw,44px)/1.05 Overpass,"Public Sans",sans-serif;margin:0}
+h1 small{display:flex;flex-wrap:wrap;gap:2px 14px;font:400 15px/1.4 "Public Sans",sans-serif;color:#c9ccd1;margin-top:8px}
+h1 small span+span::before{content:"·";margin-right:14px;color:var(--y)}
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav button{background:transparent;border:2px solid #555b63;color:#fff;border-radius:8px;min-height:44px;padding:6px 14px;font-weight:600}
 nav button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#16181b}
-main{max-width:1100px;margin:auto;padding:24px max(4vw,16px) 56px}
+main{width:min(1100px,100% - 2*max(4vw,16px));margin:auto;padding:24px 0 56px}
 .view[hidden]{display:none}
 /* quiz */
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-bottom:18px}
 .bar label{font-size:14px;color:var(--mute)}
+.fld{display:grid;gap:4px}
+.fld label{font-size:13px;font-weight:600}
 select{min-height:44px;font-size:16px;border:2px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px}
-.btn{min-height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:6px 18px;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:6px 18px;font-weight:800}
 .btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn[hidden]{display:none}
 .prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:6px}
 .prog i{display:block;height:100%;background:var(--y);transition:width .25s}
 .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:14px;gap:8px;flex-wrap:wrap}
@@ -44,7 +49,7 @@ select{min-height:44px;font-size:16px;border:2px solid var(--line);background:va
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--y);color:#16181b;margin-bottom:8px}
 .qtext{font-size:clamp(20px,2.6vw,26px);line-height:1.2;font-weight:800;margin:0 0 16px}
 .opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;font-size:16px;line-height:1.35}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;font-size:16px;line-height:1.35}
 .opt:hover:not(:disabled){border-color:var(--ink)}
 .opt .k{flex:none;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-weight:800;background:var(--line);font-size:14px}
 .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
@@ -92,13 +97,39 @@ select{min-height:44px;font-size:16px;border:2px solid var(--line);background:va
 h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:8px 0 14px}
 .note{font-size:14px;color:var(--mute)}
 @media(max-width:620px){.qcard{grid-template-columns:minmax(0,1fr)}.signbox img{max-width:170px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* motion */
+button,.opt,.btn,nav button,select,.item,.box,.shapes div{transition:transform .15s ease,background-color .2s,border-color .2s,color .2s,box-shadow .2s,opacity .2s}
+.btn:not(:disabled):hover,nav button:hover{transform:translateY(-1px)}
+.btn:not(:disabled):active,nav button:active,.opt:not(:disabled):active{transform:scale(.97)}
+.opt:hover:not(:disabled){transform:translateX(3px)}
+.opt:hover:not(:disabled) .k{background:var(--y);color:#16181b}
+.k{transition:background-color .2s,color .2s,transform .2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes popk{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes bump{50%{transform:scale(1.5);color:var(--ok)}}
+@keyframes zoom{from{opacity:0;transform:scale(.9) rotate(-2deg)}to{opacity:1;transform:none}}
+.qcard.enter{animation:rise .32s ease both}
+.qcard.enter .signbox img{animation:zoom .4s .05s ease both}
+.qcard.enter .opt{animation:rise .3s ease backwards}
+.qcard.enter .opt:nth-child(2){animation-delay:.04s}.qcard.enter .opt:nth-child(3){animation-delay:.08s}.qcard.enter .opt:nth-child(4){animation-delay:.12s}
+.opt.right.now{animation:pop .35s ease}.opt.right.now .k{animation:popk .4s ease}
+.opt.wrong.now{animation:shake .4s ease}
+.fb.now{animation:rise .3s ease both}
+.meta b.bump{display:inline-block;animation:bump .45s ease}
+.res{animation:rise .35s ease both}
+.missed div{animation:rise .3s ease both}
+.view:not([hidden]){animation:rise .25s ease both}
+.item:hover,.box:hover,.shapes div:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgb(0 0 0/.12)}
+.item .a{transition:color .25s,background-color .25s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <h1>Ontario G1 practice<small>77 sign questions · 123 rules of the road · sign photos from the study guide · pass mark is 16 of 20 in each part</small></h1>
+    <h1>Ontario G1 practice<small><span>200 questions</span><span>Pass mark 16 of 20 per part</span></small></h1>
     <nav aria-label="Mode">
       <button id="t-quiz" data-v="quiz" aria-pressed="true">Quiz</button>
       <button id="t-study" data-v="study" aria-pressed="false">Study list</button>
@@ -109,21 +140,21 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:8px 0 14px}
 <main>
   <section class="view" id="v-quiz">
     <div class="bar">
-      <label for="set">Questions</label>
+      <div class="fld"><label for="set">Questions</label>
       <select id="set">
         <option value="all">Both parts</option>
         <option value="A">Part A: signs</option>
         <option value="B">Part B: rules</option>
         <option value="miss">Ones I've missed</option>
         <option value="mock">Mock test (20 + 20)</option>
-      </select>
-      <label for="len">Length</label>
+      </select></div>
+      <div class="fld"><label for="len">Length</label>
       <select id="len">
         <option value="10">10</option>
         <option value="20" selected>20</option>
         <option value="40">40</option>
         <option value="999">All</option>
-      </select>
+      </select></div>
       <button class="btn" id="go">New quiz</button>
     </div>
     <div id="stage"></div>
@@ -421,7 +452,7 @@ function show(v){for(const b of document.querySelectorAll("nav button"))b.setAtt
 for(const b of document.querySelectorAll("nav button"))b.addEventListener("click",()=>show(b.dataset.v));
 
 // ---------- quiz ----------
-let quiz=null;
+let quiz=null,lastId=null,lastPct=0,justAns=0;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function newQuiz(){
   const set=$("set").value,len=+$("len").value;let ids;
@@ -432,7 +463,7 @@ function newQuiz(){
     pool=shuffle(pool).sort((a,b)=>score(a)-score(b));
     ids=shuffle(pool.slice(0,len)).map(x=>x.id);
   }
-  quiz={ids,i:0,ans:{},mock:set==="mock"};store.set("g1quiz",quiz);renderQ();
+  lastPct=0;lastId=null;quiz={ids,i:0,ans:{},mock:set==="mock"};store.set("g1quiz",quiz);renderQ();
 }
 function score(x){const s=stats[x.id];if(!s)return 0;return s.last===0?-1:1+s.r-s.w}
 function renderQ(){
@@ -441,17 +472,20 @@ function renderQ(){
   if(quiz.i>=quiz.ids.length)return renderRes();
   const x=byId[quiz.ids[quiz.i]],a=quiz.ans[x.id],done=Object.keys(quiz.ans).length,right=Object.entries(quiz.ans).filter(([k,v])=>byId[k].c===v).length;
   const hasSign=x.p==="A"&&x.shape;
-  st.innerHTML=`<div class="prog"><i style="width:${(done/quiz.ids.length*100).toFixed(1)}%"></i></div>
-  <div class="meta"><span>Question <b>${quiz.i+1}</b> of ${quiz.ids.length}</span><span>Score <b>${right}</b> / ${done}</span></div>
-  <div class="qcard${hasSign?"":" nosign"}">
+  const enter=lastId!==x.id,now=justAns;lastId=x.id;justAns=0;
+  const pct=(done/quiz.ids.length*100).toFixed(1);
+  st.innerHTML=`<div class="prog"><i style="width:${lastPct}%"></i></div>
+  <div class="meta"><span>Question <b>${quiz.i+1}</b> of ${quiz.ids.length}</span><span>Score <b class="${now&&a===x.c?"bump":""}">${right}</b> / ${done}</span></div>
+  <div class="qcard${hasSign?"":" nosign"}${enter?" enter":""}">
    ${hasSign?`<div class="signbox">${pic(x)}</div>`:""}
-   <div><span class="tag">${x.p==="A"?"Part A · Signs":"Part B · Rules"} #${x.n}</span>
+   <div><span class="tag">${x.p==="A"?"Signs":"Rules"}&ensp;#${x.n}</span>
    <p class="qtext">${esc(x.q)}</p>
-   <div class="opts">${x.o.map((o,j)=>{const k=j+1;let cl="";if(a){if(k===x.c)cl="right";else if(k===a)cl="wrong"}return `<button class="opt ${cl}" data-k="${k}" ${a?"disabled":""}><span class="k">${k}</span><span>${esc(o)}</span></button>`}).join("")}</div>
-   <div class="fb" ${a?"":"hidden"}>${a?`<b>${a===x.c?"Correct.":"Not quite — answer "+x.c+"."}</b>${x.h?esc(x.h):a===x.c?"":esc(x.o[x.c-1])}`:""}</div>
+   <div class="opts">${x.o.map((o,j)=>{const k=j+1;let cl="";if(a){if(k===x.c)cl="right";else if(k===a)cl="wrong";if(now&&cl)cl+=" now"}return `<button class="opt ${cl}" data-k="${k}" ${a?"disabled":""}><span class="k">${k}</span><span>${esc(o)}</span></button>`}).join("")}</div>
+   <div class="fb${now?" now":""}" ${a?"":"hidden"}>${a?`<b>${a===x.c?"Correct.":"Not quite — answer "+x.c+"."}</b>${x.h?esc(x.h):a===x.c?"":esc(x.o[x.c-1])}`:""}</div>
    <div class="nav2"><button class="btn ghost" id="prev" ${quiz.i?"":"disabled"}>Back</button><button class="btn" id="next" ${a?"":"hidden"}>${quiz.i+1===quiz.ids.length?"See results":"Next"}</button></div>
    <div class="keys">Keys: 1–4 to answer, Enter for next.</div>
    </div></div>`;
+  const bar=st.querySelector(".prog i");requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width=pct+"%"}));lastPct=pct;
   for(const b of st.querySelectorAll(".opt"))b.addEventListener("click",()=>answer(+b.dataset.k));
   $("prev").addEventListener("click",()=>{quiz.i--;store.set("g1quiz",quiz);renderQ()});
   $("next").addEventListener("click",next);
@@ -460,7 +494,7 @@ function renderQ(){
 function answer(k){
   const x=byId[quiz.ids[quiz.i]];if(quiz.ans[x.id])return;
   quiz.ans[x.id]=k;const ok=k===x.c,s=stats[x.id]||{r:0,w:0};
-  ok?s.r++:s.w++;s.last=ok?1:0;stats[x.id]=s;store.set("g1stats",stats);store.set("g1quiz",quiz);renderQ();
+  ok?s.r++:s.w++;s.last=ok?1:0;stats[x.id]=s;store.set("g1stats",stats);store.set("g1quiz",quiz);justAns=k;renderQ();
 }
 function next(){quiz.i++;store.set("g1quiz",quiz);renderQ();window.scrollTo({top:0})}
 function renderRes(){
@@ -469,12 +503,15 @@ function renderRes(){
   const parts=["A","B"].map(p=>({p,...part(p)})).filter(x=>x.n);
   const pass=parts.every(x=>x.r/x.n>=.8);
   const wrong=quiz.ids.filter(i=>quiz.ans[i]!==byId[i].c).map(i=>byId[i]);
-  $("stage").innerHTML=`<div class="res"><div class="score">${all.r}<span style="font-size:.45em;color:var(--mute)"> / ${all.n}</span></div>
+  $("stage").innerHTML=`<div class="res"><div class="score"><span id="cnt-up">${all.r}</span><span style="font-size:.45em;color:var(--mute)"> / ${all.n}</span></div>
   <p class="pass" style="color:${pass?"var(--ok)":"var(--bad)"}">${pass?"Pass":"Not yet"} — ${parts.map(x=>`Part ${x.p}: ${x.r}/${x.n} (${Math.round(x.r/x.n*100)}%)`).join(" · ")}. The real test needs 80% in each part.</p>
   <div class="nav2"><button class="btn" id="again">New quiz</button>${wrong.length?`<button class="btn ghost" id="redo">Retry the ${wrong.length} I missed</button>`:""}</div>
   ${wrong.length?`<div class="missed">${wrong.map(x=>`<div><small>${x.p==="A"?"Sign: "+esc(x.cap):esc(x.q)}</small><b>${esc(x.o[x.c-1])}</b>${x.h?`<small>${esc(x.h)}</small>`:""}</div>`).join("")}</div>`:""}</div>`;
+  lastPct=0;lastId=null;
+  const cu=$("cnt-up");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&all.r){const t0=performance.now(),d=700;const tick=t=>{const f=Math.min(1,(t-t0)/d);cu.textContent=Math.round(all.r*(1-(1-f)**3));if(f<1)requestAnimationFrame(tick)};cu.textContent="0";requestAnimationFrame(tick)}
+  st2();function st2(){document.querySelectorAll(".missed div").forEach((d,i)=>d.style.animationDelay=Math.min(i*.04,.6)+"s")}
   $("again").addEventListener("click",newQuiz);
-  if(wrong.length)$("redo").addEventListener("click",()=>{quiz={ids:shuffle(wrong.map(x=>x.id)),i:0,ans:{}};store.set("g1quiz",quiz);renderQ()});
+  if(wrong.length)$("redo").addEventListener("click",()=>{lastPct=0;lastId=null;quiz={ids:shuffle(wrong.map(x=>x.id)),i:0,ans:{}};store.set("g1quiz",quiz);renderQ()});
 }
 document.addEventListener("keydown",e=>{
   if($("v-quiz").hidden||!quiz||e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
