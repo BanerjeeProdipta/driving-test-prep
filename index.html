@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontario G1 practice quiz</title>
+<meta name="claude:search" content="An interactive practice quiz for the Ontario G1 driver's knowledge test, with 77 traffic sign questions and 123 rules of the road questions. Each sign question shows the actual sign image. Answer multiple-choice questions with instant feedback, review missed questions, browse a searchable answer list, and study a memory cheat sheet of key numbers, penalties and sign shapes. Styled like road signs on asphalt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#17191c);--card:light-dark(#fff,#23262b);--ink:light-dark(#16181b,#f1f1ee);--mute:light-dark(#5d6168,#a4a8ae);--line:light-dark(#dcd8cc,#363a40);--y:#ffc72c;--road:#24272b;--red:#d7262e;--grn:#0a7a3d;--blu:#1756a8;--ok:light-dark(#0a7a3d,#4fd18b);--bad:light-dark(#c4202a,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+header{background:var(--road);color:#fff;padding:18px max(4vw,16px) 0;position:relative}
+header::after{content:"";display:block;height:6px;margin-inline:calc(-1*max(4vw,16px));background:repeating-linear-gradient(90deg,var(--y) 0 48px,transparent 48px 80px)}
+.top{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-bottom:16px}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0;font-weight:800}
+h1 small{display:block;font-size:15px;font-weight:400;color:#c9ccd1;margin-top:6px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;border:2px solid #555b63;color:#fff;border-radius:8px;min-height:44px;padding:6px 14px;font-weight:600}
+nav button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#16181b}
+main{max-width:1100px;margin:auto;padding:24px max(4vw,16px) 56px}
+.view[hidden]{display:none}
+/* quiz */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar label{font-size:14px;color:var(--mute)}
+select{min-height:44px;font-size:16px;border:2px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px}
+.btn{min-height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:6px 18px;font-weight:800}
+.btn.ghost{background:transparent;color:var(--ink)}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:6px}
+.prog i{display:block;height:100%;background:var(--y);transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.meta b{color:var(--ink)}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,32px);display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.qcard.nosign{grid-template-columns:minmax(0,1fr)}
+.signbox{display:grid;justify-items:center;gap:8px}
+.signbox img{width:100%;max-width:220px;height:auto;aspect-ratio:1;background:#fff;border-radius:12px;padding:8px}
+.cap{font-size:14px;color:var(--mute);text-align:center}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--y);color:#16181b;margin-bottom:8px}
+.qtext{font-size:clamp(20px,2.6vw,26px);line-height:1.2;font-weight:800;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;font-size:16px;line-height:1.35}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-weight:800;background:var(--line);font-size:14px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,var(--y) 22%,transparent);font-size:16px}
+.fb[hidden]{display:none}
+.fb b{display:block;margin-bottom:2px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.keys{font-size:13px;color:var(--mute);margin-top:10px}
+/* results */
+.res{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,36px)}
+.score{font-size:clamp(56px,10vw,96px);font-weight:800;line-height:1}
+.pass{font-weight:800;font-size:20px}
+.missed{margin-top:20px;display:grid;gap:10px}
+.missed div{border-left:4px solid var(--bad);padding:6px 12px;background:color-mix(in srgb,var(--bad) 6%,transparent);border-radius:0 8px 8px 0}
+.missed small{display:block;color:var(--mute)}
+/* study */
+#q{width:100%;min-height:48px;font-size:16px;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px}
+.list{display:grid;gap:10px;margin-top:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
+.item.nosign{grid-template-columns:minmax(0,1fr)}
+.item img{width:72px;height:72px;background:#fff;border-radius:8px;padding:3px}
+.item{grid-template-columns:72px minmax(0,1fr)}
+.item p{margin:0;font-weight:600}
+.item .a{color:var(--ok);font-weight:800;margin-top:2px}
+.item .a.hid{color:transparent;background:var(--line);border-radius:6px;cursor:pointer;user-select:none}
+.item .h{font-size:14px;color:var(--mute)}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px}
+.chk input{width:20px;height:20px}
+/* memory */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.box h3{margin:0 0 4px;font-size:21px;line-height:1.15}
+.box .hook{color:var(--mute);font-size:15px;margin:0 0 10px}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:12px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
+.facts b{font-size:19px;font-weight:800;white-space:nowrap}
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:16px}
+.shapes div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:15px}
+.shapes svg{width:72px;height:72px;display:block;margin:0 auto 6px}
+.shapes b{display:block}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:8px 0 14px}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:620px){.qcard{grid-template-columns:minmax(0,1fr)}.signbox img{max-width:170px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Ontario G1 practice<small>77 sign questions · 123 rules of the road · sign photos from the study guide · pass mark is 16 of 20 in each part</small></h1>
+    <nav aria-label="Mode">
+      <button id="t-quiz" data-v="quiz" aria-pressed="true">Quiz</button>
+      <button id="t-study" data-v="study" aria-pressed="false">Study list</button>
+      <button id="t-mem" data-v="mem" aria-pressed="false">Memory helper</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="view" id="v-quiz">
+    <div class="bar">
+      <label for="set">Questions</label>
+      <select id="set">
+        <option value="all">Both parts</option>
+        <option value="A">Part A: signs</option>
+        <option value="B">Part B: rules</option>
+        <option value="miss">Ones I've missed</option>
+        <option value="mock">Mock test (20 + 20)</option>
+      </select>
+      <label for="len">Length</label>
+      <select id="len">
+        <option value="10">10</option>
+        <option value="20" selected>20</option>
+        <option value="40">40</option>
+        <option value="999">All</option>
+      </select>
+      <button class="btn" id="go">New quiz</button>
+    </div>
+    <div id="stage"></div>
+  </section>
+
+  <section class="view" id="v-study" hidden>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search questions and answers, e.g. demerit, 150 m, school bus" aria-label="Search">
+    </div>
+    <div class="bar">
+      <select id="sset" aria-label="Part">
+        <option value="all">Both parts</option>
+        <option value="A">Part A: signs</option>
+        <option value="B">Part B: rules</option>
+        <option value="miss">Ones I've missed</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="hide"> Hide answers (tap to reveal)</label>
+      <span class="note" id="cnt"></span>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="view" id="v-mem" hidden>
+    <h2>Read the sign by its shape and colour</h2>
+    <div class="shapes" id="shapes"></div>
+    <h2>The numbers that get tested</h2>
+    <div class="grid" id="mem"></div>
+    <h2>Patterns in the answers</h2>
+    <div class="grid" id="tips"></div>
+  </section>
+</main>
+
+<script>
+{
+// ---------- data ----------
+// Part A: [shape, glyph, caption, question or "", options, correct(1-4)]
+const A=[
+["P","↶","Red circle, slash over U-turn arrow","",["Road slippery when wet","No right turn permitted","No left turn permitted","You must not make a “U” turn"],4],
+["D","≀","Yellow diamond, winding arrow","",["Hidden intersection ahead","Winding road","Road slippery when wet","Narrow road ahead"],2],
+["P","← →","No-stopping symbol with arrows left and right","",["No entry into the intersection","This sign means no stopping","Vehicles approaching from angle shown must stop","Need not stop for stop signs in direction of arrows"],2],
+["D","light","Yellow diamond, traffic light","",["Traffic signal ahead","Stop sign 150 m (500 ft) ahead","Bump 120 m (400 ft) ahead","Railway crossing ahead"],1],
+["D","≋","Yellow diamond, car with skid marks","",["Winding road ahead","Bumpy road ahead","Road ahead slippery when wet","No passing ahead"],3],
+["BP","KIDS","Blue pentagon, two children walking","",["Playground zone sign","Children playing in residential area","School zone sign","Direction sign for children"],3],
+["D","⟩ ⟨","Yellow diamond, two lines narrowing","",["Divided highway ahead","You are approaching a one-way street","Hidden intersection ahead","Pavement narrows"],4],
+["D","+","Yellow diamond, cross symbol","",["Narrow road ahead","Hidden intersection ahead","Railway crossing ahead","Intersection ahead"],4],
+["D","⇈","Yellow diamond, two lanes merging around median end","",["Divided highway ahead","Divided road ends, keep to the right","Narrow bridge ahead","Road under construction"],2],
+["P","⇈","Red circle, slash over two cars side by side","",["Right lane ends","Hidden intersection ahead","You are approaching steep hill","Passing is not allowed"],4],
+["D","↱↰","Yellow diamond, arrow curving right then left","",["Narrow road ahead","Road ahead turns left then right","Road ahead turns right then left","Intersection ahead"],3],
+["D","stopahead","Yellow diamond, arrow above red octagon","",["Stop sign ahead","Yield right-of-way","Dead end street ahead","Slow moving vehicle ahead"],1],
+["G","","Green circle","A green circle means:",["Truck route","No trucks","Route for large trucks","Permissive sign"],4],
+["R","bar","Red circle with white horizontal bar","",["Keep to right","Keep to left","Keep out (Do not enter)","Do not pass"],3],
+["O","DIG","Orange diamond, worker with shovel","",["Construction sign — slow down, obey flagman’s direction","A construction sign replacing flagman on duty","Regulatory sign — reduce speed","This sign warns of road work operation ahead"],4],
+["W","light","Traffic light with camera symbol","",["Policemen at intersection","You will get a ticket if you do not obey traffic signal","Stop for red light at intersection","Red light camera at intersection"],4],
+["D","DEER","Yellow diamond, leaping deer","",["Deer regularly cross, be alert for animals","Zoo ahead","No honking at animals","Deers are welcome"],1],
+["D","⇢","Yellow diamond, truck entering from right","",["Truck entrance on the right side ahead","No truck allows","Slow down for truck","Truck route"],1],
+["P","↱","No right turn symbol over traffic light, “ON RED”","",["No right turn","Divided highway ends","Narrow bridge ahead","No right turn on red"],4],
+["K","↰↱","Black sign, two opposing curved left-turn arrows","",["You may exit if you remain in right hand lane","You must not drive in right hand lane under any circumstances","End of highway, you must move into right hand lane","Two-way left turn lane"],4],
+["W","KEEP RIGHT|EXCEPT|TO PASS","White sign reading “KEEP RIGHT EXCEPT TO PASS”","",["X-intersection for school vehicles","School crosswalk sign","Caution — school bus crossing","Regulatory sign"],4],
+["Y","","Red-and-white inverted triangle","",["School area ahead","Railway crossing ahead","You must give the right-of-way","You have the right-of-way"],3],
+["S","STOP","STOP sign","",["Stop sign 150 m (500 ft) ahead","Bump 120 m (400 ft) ahead","Stop at all times","Stop only if other vehicles are approaching"],3],
+["P","↰","Red circle, slash over left-turn arrow","",["You must make a right turn only","You must not make a left turn","Hidden intersection ahead","You are approaching a traffic island"],2],
+["G","BIKE","Green circle, bicycle","",["No bicycles allowed","Do not drive through","Bicycle route","No parking"],3],
+["G","SLED","Green circle, snowmobile","",["Snowmobiles may not use this road","Snowmobile parking only","Snowmobiles may use this road","Snowmobile repair shop ahead"],3],
+["W","Ⓟ|30 min|← →","P in green circle, “30 min 9AM–6PM MON–FRI” with arrows","",["You may park in the designated area during the posted times","You may not park between the signs during the posted times","No parking","Weekend parking only"],1],
+["P","BIKE","Red circle, slash over bicycle","",["Bicycles are allowed on this road","No bicycles allowed on this road","No parking","No stopping"],2],
+["W","DO NOT|BLOCK|INTERSECTION","White sign reading “DO NOT BLOCK INTERSECTION”","",["Care for pedestrian","Watch for traffic signal","Do not block intersection","Do not slow down"],3],
+["W","◆|7–9 4–6","Reserved-lane sign: bus, taxi, bicycle, carpool; 7–9 AM, 4–6 PM MON–FRI","",["This lane is reserved for specific types of vehicles during certain times and days, such as buses, taxis, bicycles and vehicles with more than three passengers","No buses allowed on the specified lane during times and days posted","No stopping during the times and days posted","Do not enter between the times and days posted"],1],
+["D",")(","Yellow diamond, lines bowing in — )( shape","",["Intersection ahead","Narrow bridge ahead","Paved surface ends ahead","The road ahead is split"],2],
+["K","↷","Black shield shape with arrow curving to its right","",["Keep to the right of the traffic island","Road turns right then left","Winding road ahead","Pass other traffic on the right"],1],
+["N","↑ BARRIE|← ORILLIA|MIDLAND →","Green board: ↑ BARRIE, ← ORILLIA, MIDLAND →","",["Destination board","School zone — watch for children playing","Provincial park","Pedestrian control sign"],1],
+["T","","Orange triangle with red border","",["Stop sign ahead","Yield right-of-way","Dead end street ahead","Slow moving vehicle"],4],
+["P","↑","Red circle, slash over straight-ahead arrow","",["Going straight is allowed","No right turn","No left turn","Do not drive straight through the intersection"],4],
+["W","Ⓟ̸ ♿|BY PERMIT|ONLY","No-parking P symbol + wheelchair symbol, “BY PERMIT ONLY”","",["Parking is only for vehicles displaying a valid disabled person parking permit","No parking","No standing","Parking is not allowed for a disabled person with a permit"],1],
+["P","WALK","Red circle, slash over pedestrian","",["No bicycles","No pedestrians allowed","No children allowed","Dogs only"],2],
+["W","NO STANDING|♿|BY PERMIT","“NO STANDING” + wheelchair symbol, “BY PERMIT ONLY”","",["Only for picking up and dropping off passengers if you have a disabled persons permit","Standing area for disabled persons only","No parking","Parking is permitted"],1],
+["W","NO|STANDING|← →","“NO STANDING” with arrows","",["School area","Bumpy road","Do not stand or stop in this area","No bicycles allowed on this road"],3],
+["W","◆ BIKE|↓","Black diamond + bicycle, down arrow","",["This lane is for buses only","This lane is for trucks only","This lane is not for bicycles","This lane is for bicycles only"],4],
+["K","↑ ↗","Black sign, two lanes, one splitting off to the right","",["Keep to the right lane except when passing (for climbing lanes)","Keep right if you want to park","No U-turns","For right turns"],1],
+["D","↑↗","Yellow diamond, arrow with a branch off to one side","",["No left turns","Merging traffic ahead","Road branching off ahead","Hidden intersection"],3],
+["D","┤|HIDDEN","Yellow diamond, side road symbol + “HIDDEN” tab","",["No U-turns","No left turns","Right turn ahead","The side-road at the intersection ahead does not have a clear view of traffic"],4],
+["R","","Red circle","A red circle means:",["Do not enter roadway","Do not enter unless local traffic","A traffic circle ahead","Prohibited sign"],4],
+["D","↑↖","Yellow diamond, lane merging into main road","",["Merge with traffic, two roads are equally responsible","Hidden intersection","No U-turns","No left turns"],1],
+["D","▦","Yellow diamond, pavement turning to gravel","",["Paved surface ends ahead","Watch for falling rocks","School zone sign","Do not block intersection"],1],
+["D","BIKE","Yellow diamond, bicycle","",["Bicycles are not allowed","Bicycle crossing ahead","No parking","No left turns"],2],
+["D","◢","Yellow diamond, truck on slope","",["Safety check ahead","Warns of a steep hill ahead","Pavement ends, 500 feet ahead","Bumpy road ahead"],2],
+["D","| ⟋","Yellow diamond, right lane line curving in","",["Right lane ends","Hidden intersection ahead","You are approaching a steep hill","No parking"],1],
+["C","→","Black-and-yellow checkerboard with arrow","",["Winding road ahead","Keep to left","Danger, road ends","Danger, sharp turn"],4],
+["D","╪","Yellow diamond, track crossing road","",["Approaching a four-way intersection","Approaching a railroad crossing","Approaching a hospital zone","Approaching a pedestrian crosswalk"],2],
+["W","↑|50","White sign, up arrow over “50”","",["Maximum speed of 50 km/h (30 mph) from this sign to the next sign","Speed limit for rural school zones","End of 50 km/h zone","Maximum speed of 50 km/h ahead"],4],
+["H","down","Hand signal: driver’s arm pointing down","",["I am turning left","I am slowing or stopping","I am turning right","You may pass me"],2],
+["D","⌒⌒","Yellow diamond, bumps under arrow","",["Factory ahead, slow down","Bumpy or uneven pavement ahead","Construction zone","Bridge or viaduct"],2],
+["H","up","Hand signal: driver’s arm bent upward","",["I am turning right","I am turning left","I am slowing or stopping","You may pass me"],1],
+["N","RIGHT LANE|MUST EXIT","Green sign: “RIGHT LANE MUST EXIT”","",["You may exit if you remain in right hand lane","You must not drive in right hand lane under any circumstances","End of highway, you must move into right hand lane","You must exit if you remain in right hand lane"],4],
+["D","↑↓","Yellow diamond, two-way arrows","",["Drive with caution","Share the road with oncoming traffic","Slippery when wet","No standing"],2],
+["D","∴","Yellow diamond, rocks falling","",["No trucks allowed","Warns of a steep hill ahead","Passing is not allowed","Watch for falling rocks"],4],
+["D","|≈|","Yellow diamond, water over road between bars","",["Fire hall","Do not enter","There may be water flowing over the road","Constructions zone"],3],
+["D","↑|BUS","Yellow diamond, arrow above school bus with children","",["A hidden school bus stop ahead; slow down, drive with extra caution, watch for children and school buses with flashing red lights","Hidden intersection","School zone","School with play ground"],1],
+["D","↕|3.9 m","Yellow diamond, “3.9 m” with up/down arrows","",["Bumpy road ahead","Sign shows the maximum truck clearance height","School zone ahead","Watch for falling rocks"],2],
+["D","SLED","Yellow diamond, snowmobile","",["Snowmobile repair shop ahead","Snowmobile parking","Snowmobiles cross this road","Snowmobiles not allowed"],3],
+["W","NO PASSING|HERE TO|CROSSING","White sign: “NO PASSING HERE TO CROSSING”","",["Do not pass any vehicles within 30 metres of a pedestrian crossing","School zone","Uneven pavement ahead","Construction zone"],1],
+["BP","KIDS|═══","Blue sign, two children crossing on a line","",["Watch for disabled persons","Passing is not allowed","Wheel chair crossing","A school crossing ahead; follow the directions of the crossing guard or school safety patroller"],4],
+["BUS","","School bus with stop arm extended, red lights flashing","",["When a school bus arm swings out with red lights flashing, you must stop and you are prohibited from passing","Construction sign","School zone","Stop sign ahead"],1],
+["W","SCHOOL|MAX 40|WHEN FLASHING","School sign, “MAXIMUM 40 km/h WHEN FLASHING” with yellow lights","",["It is a warning sign","During school hours when the yellow lights are flashing, follow the speed limit shown","Watch for cross guard only","Watch for children only"],2],
+["W","◆ BUS|CAR 2+","Reserved-lane sign: bus + car with “2”","",["Highway with two express lanes","The two lanes ahead are closed","Two or more passengers must be in the vehicle to use this lane on the highway","Two lanes will merge into one"],3],
+["Z","","Black-and-yellow diagonal-striped hazard marker","",["Hazard; the downward line indicates the side on which you may safely pass","Hazard; the downward line indicates the side on which you may not safely pass","Shopping ahead","Rest area ahead"],1],
+["B","♿","Blue square, wheelchair symbol","",["Winding road ahead","By wheelchair only or disabled person parking (handicap)","No parking","No standing"],2],
+["D","↑▮↑","Yellow diamond, two arrows split by median","",["Two separate roads by median ahead, keep to the right","Divided highway ends","Narrow bridge ahead","Road under construction"],1],
+["K","↱","Black sign, arrow curving right","",["Lane usage sign permitting all turns including left","No parking from arrows to corner","Advance warning of danger","Lane usage sign meaning right turn only"],4],
+["H","out","Hand signal: driver’s arm straight out","",["I am turning right","I am turning left","I am slowing or stopping","I am stopping"],2],
+["NN","N","Green “N” novice driver sign","",["Keep distance away","New born baby on board","New driver","New car"],3],
+["B","H","Blue sign, “H”","",["Housing","Hospital","Horse racing","Hills"],2],
+["N","PLANE","Green sign, airplane","",["Air show ahead","Air plane landing","Route to Airport","None of the above"],3],
+["W","NO IDLING|3 MIN","“NO IDLING — 3 MIN IDLE LIMIT”","",["No smoking","Not more than 3 minutes idling","Idling is permitted","No stopping more than 3 minutes"],2],
+["D","⌐ ¬|≈≈","Yellow diamond, bridge raised over water","",["The bridge ahead lifts or swings to allow boats to pass","Airport","Hotel","Narrow road ahead"],1]
+];
+// Part B: [question, options, correct, hint?]
+const B=[
+["In Ontario, there is a seat belt law.",["Yes","No","Only when driving on an open highway","Only when driving within a municipality"],1],
+["If someone is tailgating you, what should you do?",["Move into another lane when it is safe to do so","Slow down slightly to increase the space in front of your car","Pull over to let the tailgater pass","All of the above"],4],
+["Failing to stop for a school bus that is unloading passengers will:",["Result in a one year jail sentence","Cost you 6 demerit points and a fine of up to $1000","Get you a warning and a fine of $100","Result in retaking your road test"],2,"School bus = the big one: 6 points, up to $1000."],
+["When a car is stopped to allow a pedestrian to cross the street at a marked crosswalk, you should:",["Pass the stopped car on the left","Sound horn for the driver of the stopped car to drive on","Pass the stopped car to the right","Not pass any car stopped to allow a pedestrian to cross"],4],
+["When driving in heavy fog, you should use:",["Parking lights","Low beam headlights","Parking lights and high beam headlights","High beam headlights"],2,"High beams bounce off fog back into your eyes."],
+["Never change lanes in traffic without:",["Giving proper signal and looking to make sure the move can be made safely","Decreasing speed and giving the correct signal","Looking into the rear view mirror only","Blowing your horn and looking to the rear"],1],
+["What documents may a police officer require a motor vehicle owner to produce?",["If the vehicle is insured — a liability insurance card","The motor vehicle ownership","If operating a motor vehicle — a valid driver’s licence","Any of the above"],4],
+["Every accident must be reported to the police where there is personal injury or when the damage exceeds:",["$100","$150","$1500","$1000"],4,"Injury or over $1000 → report at once."],
+["When lights are required, drivers must use lower beam headlights when following another vehicle:",["Within 30 m (100 ft)","Within 60 m (200 ft)","Within 120 m (400 ft)","This only applies when approaching another vehicle"],2,"Following = 60 m. Oncoming = 150 m. You see the tail first, so the shorter number."],
+["While travelling on a highway, the driver of a motor vehicle is not permitted to carry, in a house or boat trailer:",["Firearms","Flammable material","Persons (passengers)","Pets"],3],
+["On streets designed for two-way traffic, you hear the siren of an emergency vehicle. What does the law require you to do?",["Speed up and get out of the way","Signal the driver to pass","Pull to the right as far as possible and stop","Continue at the same speed"],3],
+["Which of the following has the right-of-way over all others at an intersection when the signal light is green?",["Pedestrians crossing against the light","Pedestrians crossing with the light","Vehicles turning right","Vehicles turning left"],2],
+["To what penalties is a driver liable who is convicted of driving while disqualified?",["A fine of $500 or imprisonment for six months or both","Impoundment of the motor vehicle being operated for three months","An additional 6-month period of suspension of driving privilege","Any or all of the above"],4],
+["When the traffic signal light facing you is red and you intend to go straight through the intersection, what must you do?",["Stop, give pedestrians the right-of-way, then proceed with caution","Stop, proceed when the way is clear","Slow down, proceed when the way is clear","Stop, proceed only when the signal turns green and when the way is clear"],4],
+["If you are involved in a reportable accident, how soon must you make a report to your nearest provincial or municipal police officer?",["At once","Within 24 hours","Within 48 hours","Within 72 hours"],1],
+["If a traffic signal changes while a pedestrian is still in the street, which of the following has the right-of-way?",["Motorists making turns","The pedestrian","Motorists coming from his right","Motorists coming from his left"],2],
+["Unless otherwise posted, the maximum speed limit allowed in cities, towns, villages and built-up areas is:",["30 km/h","50 km/h","40 km/h","60 km/h"],2,"Town 50, highway 80."],
+["At an intersection where there is a flashing amber (yellow) traffic light, you must:",["Stop if making a right turn","Continue at the same speed","Stop if making a left turn","Slow down and proceed with caution"],4],
+["Under what circumstances may a driver’s licence be cancelled?",["For failure to attend a re-examination","For possession of an altered driver’s licence","For failure to satisfactorily complete a driver re-examination","Any or all of the above"],4],
+["As a level one (G1) driver, you must be accompanied by a class G or higher licensed driver who has driving experience of more than:",["Three years","Four years","Eight years","Six years"],2,"Supervisor: 4 years’ experience, blood alcohol under 0.05."],
+["As a level two (G2) driver, your alcohol level must not be over:",["0.08%","0.05%","0.02%","0.00%"],4,"Any novice (G1 or G2): zero."],
+["Overdriving your headlights at night is dangerous because:",["You are driving too fast","Your headlights are too bright","You cannot stop within the distance that you can see","It is not good for the car battery"],3],
+["If you want to pass a motorcycle, you should:",["Honk your horn before you pass","Turn on your high-beam lights before you pass","Pass just as you would with another car","Use half of their lane to pass"],3],
+["If you are a teenage driver aged 19 or under and in the first six months of your G2 licence, how many passengers are you allowed to carry between midnight and 5 a.m.?",["3 passengers aged 19 or under","No passengers aged 19 or under","1 passenger aged 19 or under (no restrictions for passengers 20 and over)","2 passengers aged 19 or under"],3,"First 6 months of G2: 1 teen. After 6 months: 3 teens."],
+["If you are a teenage driver with your G2 licence for 6 months, until you obtain your full G licence or turn 20, how many passengers are you allowed to carry between midnight and 5 a.m.?",["3 passengers aged 19 or under (no restrictions for passengers 20 and over)","No passengers aged 19 or under","1 passenger aged 19 or under","2 passengers aged 19 or under"],1,"First 6 months of G2: 1 teen. After 6 months: 3 teens."],
+["A “No Parking” sign at a certain location means:",["You may stop here if the driver remains in the vehicle","You may park for less than five minutes","You may stop temporarily to load or unload passengers","You may not park your vehicle here"],4],
+["In what position on the roadway must you be before making a left turn from a one-way traffic street?",["Close to the right-hand side of the roadway","Close to the centre line of the roadway","Close to the left side of the roadway","Does not matter"],3,"One-way street: hug the side you’re turning to."],
+["When lights are required, drivers are required to use low beam headlights:",["Within 1 km (0.6 mile) of the approach of another vehicle","Within 150 m (500 ft) of the approach of another vehicle","Within 300 m (1000 ft) of the approach of another vehicle","This is a safety practice, not a law"],2,"Oncoming = 150 m. Following = 60 m."],
+["What insurance protection does the owner get who pays the uninsured motor vehicle fee?",["$10,000 coverage","$20,000 coverage","$35,000 coverage","No insurance protection whatever"],4,"A fee is not insurance."],
+["When approaching a railway crossing at which an electrical or mechanical signal device is warning of the approach of a train, you must:",["Stop not less than 1.5 m (5 ft) from the nearest rail","Increase speed and cross quickly","Stop not less than 5 m (15 ft) from the nearest rail","Slow down and proceed with caution"],3,"Railway: 5 m from the rail."],
+["Upon approaching a yield sign, what does the law require you to do?",["Slow down, stop if necessary, and yield right-of-way","Stop, then enter traffic slowly","Stop, then enter traffic quickly","Speed up and force your way into traffic"],1],
+["When does the law require lights on vehicles to be turned on?",["Between sunset and sunrise","Between dusk and dawn and any other time you cannot see clearly for 150 m (500 ft)","Between half an hour before sunset to half an hour after sunrise and any other time you cannot see clearly for 150 m (500 ft)","No specified time"],3,"Pick the longest, most specific answer: half hour either side + 150 m."],
+["A person whose driver’s licence is under suspension may:",["Operate a vehicle in an extreme emergency","Operate a vehicle to and from work","Operate a vehicle when accompanied by a licensed driver","Not operate a motor vehicle under any conditions"],4],
+["If the signal light changes from green to amber as you approach an intersection, what should you do?",["Stop. If a stop cannot be made safely, proceed with caution","Speed up to clear the intersection","Continue through without slowing or stopping","Sound horn to warn others you do not intend to stop"],1],
+["When a streetcar is stopped to take on or discharge passengers, where there is no safety zone, what does the law require you to do before passing the streetcar?",["Stop behind the rear of the streetcar and then proceed","Sound horn and pass with caution","Pass on the left side when the way is clear","Stop 2 m (6 ft) behind the rearmost door where passengers are getting on or off, and proceed only when safe"],4,"Streetcar: 2 m behind the rear door. With a safety island: pass with caution."],
+["On a roadway where traffic is moving in both directions, in what position must you be before making a left turn?",["Close to the right-hand side","Close to the left side","Immediately to the right of the centre line","Does not matter"],3],
+["Upon approaching a stop sign, a driver must:",["Slow down, sound horn, then proceed","Slow down, and if the way is clear, proceed","Stop, sound horn, then proceed","Stop, and when it is safe to do so, proceed"],4],
+["You should under all conditions drive at a speed which will allow you to:",["Stop within 90 m (300 ft)","Stop within 60 m (200 ft)","Stop within a safe distance","Stop within 150 m (500 ft)"],3],
+["The Ministry may suspend a licence after a 9 demerit point interview:",["If a driver fails to give satisfactory reasons why their licence should not be suspended","If a driver does not have at least 5 years’ experience","If the licence is not needed for business reasons","The Ministry cannot suspend before the 15-point level"],1],
+["A school bus with red signal lights flashing is stopped on a highway with no median strip. What does the law require when meeting or overtaking the bus?",["Does not matter provided you sound horn","Stop until the bus proceeds or the lights are no longer flashing","Wait for approaching vehicles to pass","Reduce speed and pass with care"],2],
+["Which penalty can the court impose on a person convicted of driving 50 km/h or more over the speed limit?",["Suspension for 6 months","Suspension for 30 days","Impoundment for 6 months","Imprisonment for 6 months"],2,"50 over → 30 days."],
+["Before moving your car from a parked position, you should:",["Check traffic, signal and pull from the curb quickly","Honk and pull from the curb slowly","Check traffic, signal and pull from the curb when safe","Signal and pull from the curb"],3],
+["Should your right wheels drop off the roadway, what is the best way to get back on?",["Steer hard to the left","Apply brakes and steer hard left","Take foot off gas pedal, turn back when vehicle has slowed","Apply brakes to reduce speed"],3,"Off the edge, off the gas. No hard steering, no hard braking."],
+["When 15 or more demerit points have accumulated, the driver’s licence is suspended:",["Automatically, for 30 days from receipt of licence","At the discretion of the Ministry","Only if not used for business","For 3 months"],1],
+["When the driver of another vehicle is about to overtake and pass your vehicle, you must:",["Move to the right and allow the vehicle to pass","Speed up so passing is not necessary","Signal the other driver not to pass","Move to the left to prevent passing"],1],
+["When descending a steep hill, a good safe-driving practice is to:",["Gear down and allow the engine to assist in braking","Turn off the ignition","Place the gear shift in neutral","Disengage the clutch and coast"],1],
+["A driver may be required to attend an interview and re-examination of driving ability:",["When 9 demerit points have accumulated","When 3","When 6","When 15"],1,"Full G: 6 warning letter, 9 interview, 15 suspension."],
+["When may you lend your driver’s licence?",["Never","To someone learning to drive","For identification only","In emergencies"],1],
+["When a red signal light with a green arrow is shown at an intersection, it means:",["Stop and wait for green before turning","Proceed with caution in the direction of the arrow, yielding to pedestrians and other traffic","Stop and then proceed","The arrow is for pedestrians only"],2],
+["Are drivers responsible for their passengers buckling up?",["Only if over 16","Only if passengers are from five years of age up to sixteen","Only if in the front seat","Only if over 18"],2,"Driver answers for anyone under 16."],
+["When it is safe to do so, passing other vehicles on the right side:",["Is permitted on any street or highway","Is permitted if done by driving on the shoulder","Is not permitted under any circumstances","Is permitted when the road has two or more lanes in your direction"],4],
+["When a right turn against a red signal is permitted, what must you do before entering the intersection?",["Slow down, proceed with caution","Stop, then edge into traffic","Stop, signal, make the turn so as not to interfere with other traffic, including pedestrians","Slow down, signal and turn"],3],
+["A flashing green light at an intersection, where turns to the left and right are permitted, means:",["You may turn left if clear","You may turn right if clear","You may go straight if clear","You may do any of the above"],4],
+["Under which conditions is it dangerous and unlawful to make a U-turn?",["On a curve or hill with a clear view of less than 150 m (500 ft)","On a railway crossing or within 30 m (100 ft) of one","Within 150 m (500 ft) of a bridge, viaduct or tunnel if view is obstructed","Under all of the above conditions"],4],
+["If you are involved in an accident in which someone is injured, you must:",["Report it at once to the nearest provincial or municipal police officer","Report within 48 hours","Report to your insurance company only","Report to the Ministry only"],1],
+["How soon after a licensed driver changes name or address must they notify the Ministry?",["Within 6 days","Within 15 days","Within 30 days","At any time before renewal"],1,"Paperwork to the Ministry is always 6 days (move, rename, sell)."],
+["A flashing red signal light at an intersection means:",["Slow down and drive with increased caution","Slow down and yield if necessary","Signal is out of order, proceed with caution","Stop. Proceed only when it is safe"],4,"Flashing red = stop sign. Flashing amber = caution."],
+["When entering a freeway you should:",["Stop on the acceleration lane, wait, then enter rapidly","Accelerate quickly to freeway speed and merge with traffic","Slow down, then enter at a sharp angle","Drive slowly and be prepared to stop"],2],
+["A flashing blue light mounted on a motor vehicle indicates:",["A vehicle carrying explosives","Snow removal equipment","An ambulance","A police emergency vehicle"],2,"Blue light = blue cold = snow plough."],
+["When a truck becomes disabled on a highway where the speed limit exceeds 60 km/h, flares or reflectors must be placed approximately what distance ahead of and to the rear of the vehicle?",["15 m (50 ft)","30 m (100 ft)","60 m (200 ft)","90 m (300 ft)"],2],
+["When selling a motor vehicle to another person, you, the seller, should:",["Notify the Ministry of the change of ownership within six days of sale","Go with the buyer to a licence issuing office to carry out the change","If selling without a Safety Standards Certificate, return the plates and permit and obtain an Unfit Vehicle Permit in the buyer’s name","All of the above"],4],
+["At 15 demerit points your licence is suspended; after 30 days, the number of points on your record is:",["Reduced to 7 points","Reduced to 0","Reduced to 5","None of the above"],1,"Full G: 15 → 30 days → 7. Novice: 9 → 60 days → 4."],
+["When approaching an intersection where the signal is red and a police officer motions you through, you should:",["Wait for green","Obey the officer’s signal and go through at once","Call the officer’s attention to the red light","Stop to make sure he wants you to go"],2,"Officer beats every light and sign."],
+["Except when passing, what distance must be maintained between commercial vehicles travelling in the same direction on a highway outside a city, town or village?",["30 m (100 ft)","60 m (200 ft)","120 m (400 ft)","150 m (500 ft)"],2],
+["At what level of alcohol in the blood can you be convicted of being an impaired driver?",["0.03%","0.05%","0.08%","1.0%"],3],
+["If you are convicted of drinking and driving, you will lose your licence on the first offence for:",["1 month","3 months","6 months","1 year"],4],
+["Unless otherwise posted, the maximum speed limit on a highway outside a city, town, village or built-up area is:",["100 km/h","80 km/h","60 km/h","50 km/h"],2],
+["If you are driving and one of your tires suddenly blows out, you should:",["Concentrate on steering","Take your foot off the gas to slow down","Bring the vehicle to a stop off the road","All of the above"],4],
+["When a streetcar is stopped to pick up or discharge passengers and there is a safety island, what does the law require?",["Pass with caution","Stop at least 2 m behind the safety island","Sound horn and pass with caution","Pass on the left side of the streetcar"],1],
+["When getting out of your car on a busy street, you should open your door:",["After making the proper signals","When your four-way flashers are on","When you are sure it can be done safely","It does not matter"],3],
+["When exiting an expressway you should:",["Give yourself plenty of time to move to the lane closest to the exit","Slow down smoothly to the posted/prevailing speed on the ramp","Signal and maintain speed until off the ramp","All of the above"],4],
+["If two drivers enter an intersection from opposite directions at the same time, one going straight and the other turning left, which has the right-of-way?",["The one turning left","The one going straight","Both","Both should stop first"],2],
+["You should reduce your speed below the posted limit for which reasons?",["Bad weather","Approaching and crossing an intersection","Rush hour stop-and-go traffic","All of the above"],4],
+["When approaching a sign that reads “merging traffic”, you must:",["Stop before proceeding","Let the cars behind go first","Honk first before proceeding","Adjust your speed and position to avoid a collision"],4],
+["Drivers who have vision restrictions noted on their licence must always wear glasses or contact lenses when:",["Watching movies","Driving","Reading","Sleeping"],2],
+["If you are involved in an accident due to your use of a cell phone while driving:",["Your insurance will increase","You will be charged with careless driving and lose 6 demerit points","Your licence will be suspended for one year","You will have to retake your road test"],2,"Careless driving = 6 points, same as the school bus."],
+["Why is it necessary to look over your shoulder when changing lanes?",["Good neck exercise","There will always be a blind spot in your mirrors, no matter how you adjust them","To see who is driving","All of the above"],2,"A rare ‘All of the above’ trap: the others are jokes."],
+["If your brakes fail:",["Pump the brake pedal","Apply the parking brake gently but firmly","Keep your hand on the parking-brake release button","All of the above"],4],
+["If you refuse to take a breathalyzer test, your licence will be suspended immediately for:",["30 days","1 year","60 days","90 days"],4,"Refuse = 90 days on the spot."],
+["If you are driving and your cell phone rings, what should you do?",["Pick up quickly and talk briefly","Let voicemail take it and check messages when parked","Answer if no police around","Turn it off; it is illegal to talk on a cell phone while driving"],2],
+["Snow tires are good for:",["Summer driving","All-season driving","Winter driving","Spring and fall only"],3],
+["G1 drivers must keep their blood alcohol at zero and be accompanied by a class G driver with a blood alcohol level of less than:",["0.00%","0.05%","0.08%","0.03%"],2],
+["You must report an accident to the police under what condition?",["Less than $600 damage","Damage is over $1000","Someone has been hurt or killed","2 and 3 are correct"],4],
+["As a G1 or G2 driver, your licence is suspended if you collect 9 or more demerit points in two years. 60 days after suspension, your record will be reduced to:",["6 points","4 points","Zero","2 points"],2,"Novice: 9 → 60 days → 4."],
+["Under the Highway Traffic Act, if convicted of driving while suspended (first offence), you will:",["Receive a fine of $500","Be fined between $1000 and $5000","Be sentenced to six months in jail","All of the above"],2],
+["At night when you meet another vehicle with blinding bright lights, the safest thing to do is:",["Open and shut your eyes rapidly","Look at the approaching headlights","Turn your lights to high beam","Look slightly to the right-hand side"],4],
+["When two cars reach an uncontrolled intersection at about the same time, the right-of-way goes to:",["The one approaching from the left","The one approaching from the right","Neither","The one moving faster"],2,"Yield to the Right."],
+["In what lane should you drive when you intend to make a right-hand turn?",["Close to the left side","Close to the right-hand side","Close to the centre line","Does not matter"],2],
+["When deciding whether to make a U-turn, your first consideration should be to check:",["Traffic regulations","Trees, hydrants or poles near the curb","Your car’s turning radius","Height of curb"],1,"Is it legal? comes before can I fit?"],
+["What is the only effective way to remove alcohol from your body?",["Strong coffee","Allow your body time","A cold shower","Drinking more wine"],2],
+["If you miss an expressway exit, what should you do?",["Stop on the shoulder and check your map","Back up if no cars","Go straight and exit at the next exit","Make a U-turn"],3],
+["If you are involved in an accident and another person is injured, you should:",["Keep talking to the injured person","Move them away from the vehicle immediately","Not move them unnecessarily; keep them warm and give first aid if possible","Don’t talk to them"],3],
+["Before leaving your car parked on a downgrade, you should:",["Leave front wheels parallel to the curb","Turn front wheels left and set parking brake","Set parking brake only","Turn front wheels to the right and set parking brake"],4,"Downhill: wheels toward the curb, so the car rolls into it."],
+["It is more dangerous to drive at the maximum speed limit at night than during the day because:",["Some drivers use only parking lights","You cannot see as far ahead","Roads are more slippery at night","Your reaction time is slower"],2],
+["A broken centre line on a roadway means you may:",["Never pass","Pass if the way is clear","Pass at any time","Pass only during daylight"],2],
+["How close to a fire hydrant may you legally park?",["3 m (10 ft)","4.5 m (15 ft)","1.5 m (5 ft)","6 m (20 ft)"],1,"Hydrant: 3 m. Rail: 5 m."],
+["Except when overtaking or turning left, you should:",["Drive in the centre of the road","Always keep well to the right","Drive on the shoulder","Always keep well to the left"],2],
+["Parking lights may be used:",["At any time","For parking only","In heavy fog","On a well-lit street"],2],
+["A solid centre line is on your side of a broken centre line. What does it mean?",["It is unsafe to overtake and pass","Pass only when no traffic is in sight","It is safe to pass","Pass at any time"],1,"The line on your side is the one that applies to you."],
+["The best way to stop quickly on a wet or icy roadway is to:",["Pump the brake until you stop","Keep foot off brake and let compression stop you","Slam on the brake","Brake as you always do"],1],
+["If you lose control and your vehicle goes off the road, you should:",["Grip the wheel firmly","Take your foot off the gas and avoid heavy braking","Steer back to the road once under control","All of the above"],4],
+["Under the Criminal Code, if caught driving while suspended, your vehicle will be impounded for:",["1 year","6 months","45 days","30 days"],3],
+["When taking any medication, you should:",["Have someone follow you home","Drive even slower","Consult your doctor about the effects before driving","Drink lots of water"],3],
+["What should you do if your vehicle becomes disabled on the highway?",["Park with all four wheels off the travelled highway, if possible","Stop where you are","Stop in the right lane","Stop in the left lane"],1],
+["A defensive driver will:",["Drive faster in rain","Play music loudly","Consider what other drivers might do and is always prepared","Talk on the phone"],3],
+["Which hand-and-arm signal is correct for slowing or stopping?",["Arm out and up","Arm straight out","Arm out and down","Circle motion"],3],
+["At 50 km/h, you should keep a safe distance of at least:",["Seven car lengths","Three car lengths","One car length","Five car lengths"],2],
+["On the highway at night, you should use low beams when:",["Approaching an intersection","Meeting or following another vehicle","Another driver dims his lights","Blinded by oncoming headlights"],2],
+["What must a driver do before entering a highway from a private road or driveway?",["Sound horn and proceed","Enter as quickly as possible","Give hand signal then take right-of-way","Yield right-of-way to all vehicles approaching on the highway"],4],
+["Demerit points remain on your record for a period of ___ from the date of offence.",["One year","Two years","Three years","Five years"],2],
+["As a G1 or G2 driver, if you collect nine or more points in two years, your licence will be suspended for:",["60 days","30 days","1 year","15 days"],1],
+["Highway 407 is:",["The longest highway in Ontario","A new highway","An express toll route (pay toll highway)","An expressway to the USA"],3],
+["To get your vehicle out of a skid, you should first:",["Steer opposite the skid","Steer straight ahead","Brake hard","Steer in the direction of the skid"],4,"Look and steer where you want to go: into the skid."],
+["Most automobile skids are the result of:",["Under-inflated tires","Over-inflated tires","Snow or ice","Driving too fast"],4],
+["Roadways are most slippery:",["During a heavy downpour","After it has rained for a while","The first rain after a dry spell","In construction zones"],3,"First rain lifts the oil off the road."],
+["If you become very tired while driving, you should:",["Stop and rest","Drink coffee","Drive faster","Open the windows"],1],
+["To help prevent hydroplaning you should:",["Ensure good tire tread depth","Keep tires properly inflated","Reduce speed in the rain","All of the above"],4],
+["The two-second rule is used to determine:",["How fast you can react","How fast you are travelling","How much gas you save","If you are following at a safe distance"],4],
+["When approaching a construction area, drivers should:",["Honk to let workers know","Watch for children","Slow down and yield the right-of-way","Speed up to get out quicker"],3],
+["When are broken white lines (dashes) used on streets and highways?",["On a two-way street","In a no-stopping zone","When passing is permitted","On a one-way street or highway with more than one lane moving the same direction"],4,"White = same direction. Yellow = opposite direction."],
+["If you approach an intersection and the traffic lights are not working, you should:",["Yield to traffic on your right","Stop until no cars pass, then go","Treat it as a four-way stop","Slow down and proceed with caution"],3],
+["When approaching an intersection and the roadway beyond is blocked with traffic, you should:",["Keep close to the car ahead","Proceed slowly into the intersection","Stop before entering the intersection and wait until traffic moves on","Sound horn"],3],
+["Level one and level two drivers must have zero blood alcohol. New drivers caught drinking and driving will be charged under the Criminal Code and get how many days’ suspension?",["30 days","60 days","90 days","1 year"],1,"Novice caught with any alcohol: 30 days."]
+];
+const signHints={10:"Red circle = prohibited. This one bans the bus-and-cars side by side: passing.",13:"Green circle = permitted (what you MAY do).",44:"Red circle = prohibited (what you may NOT do).",68:"Stripes slope down toward the safe side, like water running off.",53:"Down = slow/stop. Up = right. Straight out = left.",55:"Down = slow/stop. Up = right. Straight out = left.",72:"Down = slow/stop. Up = right. Straight out = left.",34:"Orange triangle with red edge = farm tractors and other slow vehicles.",22:"Upside-down triangle = yield.",52:"Arrow over the number = the limit is coming up ahead."};
+
+const Q=[...A.map((r,i)=>({id:"A"+(i+1),p:"A",n:i+1,shape:r[0],glyph:r[1],cap:r[2],q:r[3]||(r[0]==="H"?"What does this hand signal mean?":"What does this sign mean?"),o:r[4],c:r[5],h:signHints[i+1]||""})),
+ ...B.map((r,i)=>({id:"B"+(i+1),p:"B",n:i+1,q:r[0],o:r[1],c:r[2],h:r[3]||""}))];
+const byId=Object.fromEntries(Q.map(x=>[x.id,x]));
+
+// ---------- storage ----------
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let stats=store.get("g1stats",{}); // id -> {r:right,w:wrong,last:0/1}
+const missedIds=()=>Q.filter(x=>stats[x.id]&&stats[x.id].last===0).map(x=>x.id);
+
+// ---------- sign drawing ----------
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function txt(g,fill,y0=100,max=26){
+  const L=g.split("|"),n=L.length,lh=n>2?22:n>1?30:0;
+  return L.map((l,i)=>{const fs=Math.min(n>1?(n>2?22:28):56,Math.floor(150/Math.max(l.length*.62,1)),max*2.2);return `<text x="100" y="${y0+(i-(n-1)/2)*lh}" font-size="${fs}" fill="${fill}" text-anchor="middle" dominant-baseline="central" font-weight="800" font-family="Overpass,Arial,sans-serif">${esc(l)}</text>`}).join("");
+}
+function glyph(g,fill){
+  if(g==="light")return `<rect x="84" y="58" width="32" height="84" rx="6" fill="#111"/><circle cx="100" cy="74" r="9" fill="#e33"/><circle cx="100" cy="100" r="9" fill="#fc3"/><circle cx="100" cy="126" r="9" fill="#2c5"/>`;
+  if(g==="stopahead")return `<path d="M100 56v26" stroke="#111" stroke-width="8"/><path d="M88 66l12-14 12 14" fill="none" stroke="#111" stroke-width="8"/><polygon points="88,96 112,96 128,112 128,136 112,152 88,152 72,136 72,112" fill="#d7262e"/>`;
+  if(g==="bar")return `<rect x="52" y="88" width="96" height="24" fill="#fff"/>`;
+  return g?txt(g,fill):"";
+}
+function sign(shape,g){
+  const w=s=>`<svg viewBox="0 0 200 200" role="img" aria-hidden="true">${s}</svg>`;
+  switch(shape){
+    case"D":return w(`<rect x="30" y="30" width="140" height="140" rx="12" transform="rotate(45 100 100)" fill="#ffc72c" stroke="#111" stroke-width="5"/>${glyph(g,"#111")}`);
+    case"O":return w(`<rect x="30" y="30" width="140" height="140" rx="12" transform="rotate(45 100 100)" fill="#ff7a00" stroke="#111" stroke-width="5"/>${glyph(g,"#111")}`);
+    case"P":return w(`<circle cx="100" cy="100" r="88" fill="#fff" stroke="#d7262e" stroke-width="16"/>${glyph(g,"#111")}<line x1="40" y1="40" x2="160" y2="160" stroke="#d7262e" stroke-width="16"/>`);
+    case"R":return w(`<circle cx="100" cy="100" r="88" fill="${g==="bar"?"#d7262e":"#fff"}" stroke="#d7262e" stroke-width="16"/>${glyph(g,"#111")}`);
+    case"G":return w(`<circle cx="100" cy="100" r="88" fill="#fff" stroke="#0a7a3d" stroke-width="16"/>${glyph(g,"#111")}`);
+    case"S":return w(`<polygon points="62,8 138,8 192,62 192,138 138,192 62,192 8,138 8,62" fill="#d7262e" stroke="#fff" stroke-width="6"/>${txt("STOP","#fff",100,30)}`);
+    case"Y":return w(`<polygon points="10,24 190,24 100,180" fill="#d7262e" stroke-linejoin="round"/><polygon points="44,44 156,44 100,142" fill="#fff"/>`);
+    case"T":return w(`<polygon points="100,16 188,176 12,176" fill="#d7262e"/><polygon points="100,46 162,160 38,160" fill="#ff7a00"/>`);
+    case"B":return w(`<rect x="16" y="16" width="168" height="168" rx="14" fill="#1756a8"/>${glyph(g,"#fff")}`);
+    case"BP":return w(`<polygon points="100,10 186,70 186,190 14,190 14,70" fill="#4ea3ff" stroke="#1756a8" stroke-width="6"/>${txt(g,"#111",124)}`);
+    case"K":return w(`<rect x="34" y="12" width="132" height="176" rx="10" fill="#111" stroke="#fff" stroke-width="4"/>${glyph(g,"#fff")}`);
+    case"W":return w(`<rect x="24" y="10" width="152" height="180" rx="10" fill="#fff" stroke="#111" stroke-width="5"/>${glyph(g,"#111")}`);
+    case"N":return w(`<rect x="8" y="34" width="184" height="132" rx="10" fill="#0a7a3d" stroke="#fff" stroke-width="4"/>${glyph(g,"#fff")}`);
+    case"NN":return w(`<rect x="30" y="30" width="140" height="140" rx="10" fill="#0a7a3d"/><rect x="40" y="40" width="120" height="120" fill="#fff"/>${txt("N","#0a7a3d",104)}`);
+    case"C":return w(`<rect x="20" y="30" width="160" height="140" fill="#ffc72c" stroke="#111" stroke-width="5"/>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>(r+c)%2?`<rect x="${20+c*40}" y="${30+r*35}" width="40" height="35" fill="#111"/>`:"").join("")).join("")}<rect x="60" y="80" width="80" height="40" fill="#ffc72c"/>${txt("→","#111",100)}`);
+    case"Z":return w(`<defs><clipPath id="zc"><rect x="60" y="10" width="80" height="180"/></clipPath></defs><rect x="60" y="10" width="80" height="180" fill="#ffc72c" stroke="#111" stroke-width="4"/><g clip-path="url(#zc)">${[0,1,2,3,4,5,6].map(i=>`<polygon points="40,${i*40-30} 160,${i*40+10} 160,${i*40+30} 40,${i*40-10}" fill="#111"/>`).join("")}</g>`);
+    case"H":{const arm=g==="out"?"M78 104 H14":g==="up"?"M78 104 H40 V44":"M78 104 H40 V164";return w(`<rect x="70" y="60" width="120" height="90" rx="16" fill="#9aa1aa"/><rect x="80" y="70" width="60" height="38" rx="6" fill="#cfe3f4"/><circle cx="96" cy="150" r="18" fill="#111"/><circle cx="168" cy="150" r="18" fill="#111"/><path d="${arm}" fill="none" stroke="#e0a77a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`)}
+    case"BUS":return w(`<rect x="40" y="60" width="150" height="92" rx="10" fill="#ffc72c" stroke="#111" stroke-width="4"/><rect x="54" y="72" width="120" height="30" fill="#2d3640"/><circle cx="70" cy="160" r="14" fill="#111"/><circle cx="160" cy="160" r="14" fill="#111"/><circle cx="50" cy="66" r="7" fill="#e33"/><circle cx="180" cy="66" r="7" fill="#e33"/><polygon points="12,104 26,90 40,90 40,134 26,134 12,120" fill="#d7262e"/><text x="27" y="113" font-size="10" fill="#fff" text-anchor="middle" font-weight="800">STOP</text>`);
+  }
+  return "";
+}
+
+const pic=x=>`<img src="signs/a${String(x.n).padStart(2,"0")}.jpg" alt="${esc(x.cap)}" width="240" height="240" decoding="async">`;
+
+// ---------- views ----------
+const $=id=>document.getElementById(id);
+function show(v){for(const b of document.querySelectorAll("nav button"))b.setAttribute("aria-pressed",b.dataset.v===v);for(const s of document.querySelectorAll(".view"))s.hidden=s.id!=="v-"+v;store.set("g1view",v);if(v==="study")renderList()}
+for(const b of document.querySelectorAll("nav button"))b.addEventListener("click",()=>show(b.dataset.v));
+
+// ---------- quiz ----------
+let quiz=null;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function newQuiz(){
+  const set=$("set").value,len=+$("len").value;let ids;
+  if(set==="mock")ids=[...shuffle(Q.filter(x=>x.p==="A")).slice(0,20),...shuffle(Q.filter(x=>x.p==="B")).slice(0,20)].map(x=>x.id);
+  else{
+    let pool=set==="miss"?missedIds().map(i=>byId[i]):Q.filter(x=>set==="all"||x.p===set);
+    // weight: unseen and previously-wrong first
+    pool=shuffle(pool).sort((a,b)=>score(a)-score(b));
+    ids=shuffle(pool.slice(0,len)).map(x=>x.id);
+  }
+  quiz={ids,i:0,ans:{},mock:set==="mock"};store.set("g1quiz",quiz);renderQ();
+}
+function score(x){const s=stats[x.id];if(!s)return 0;return s.last===0?-1:1+s.r-s.w}
+function renderQ(){
+  const st=$("stage");
+  if(!quiz||!quiz.ids.length){st.innerHTML=`<div class="res"><p class="pass">${$("set").value==="miss"?"No missed questions yet. Nice.":"Pick a set and press New quiz."}</p></div>`;return}
+  if(quiz.i>=quiz.ids.length)return renderRes();
+  const x=byId[quiz.ids[quiz.i]],a=quiz.ans[x.id],done=Object.keys(quiz.ans).length,right=Object.entries(quiz.ans).filter(([k,v])=>byId[k].c===v).length;
+  const hasSign=x.p==="A"&&x.shape;
+  st.innerHTML=`<div class="prog"><i style="width:${(done/quiz.ids.length*100).toFixed(1)}%"></i></div>
+  <div class="meta"><span>Question <b>${quiz.i+1}</b> of ${quiz.ids.length}</span><span>Score <b>${right}</b> / ${done}</span></div>
+  <div class="qcard${hasSign?"":" nosign"}">
+   ${hasSign?`<div class="signbox">${pic(x)}</div>`:""}
+   <div><span class="tag">${x.p==="A"?"Part A · Signs":"Part B · Rules"} #${x.n}</span>
+   <p class="qtext">${esc(x.q)}</p>
+   <div class="opts">${x.o.map((o,j)=>{const k=j+1;let cl="";if(a){if(k===x.c)cl="right";else if(k===a)cl="wrong"}return `<button class="opt ${cl}" data-k="${k}" ${a?"disabled":""}><span class="k">${k}</span><span>${esc(o)}</span></button>`}).join("")}</div>
+   <div class="fb" ${a?"":"hidden"}>${a?`<b>${a===x.c?"Correct.":"Not quite — answer "+x.c+"."}</b>${x.h?esc(x.h):a===x.c?"":esc(x.o[x.c-1])}`:""}</div>
+   <div class="nav2"><button class="btn ghost" id="prev" ${quiz.i?"":"disabled"}>Back</button><button class="btn" id="next" ${a?"":"hidden"}>${quiz.i+1===quiz.ids.length?"See results":"Next"}</button></div>
+   <div class="keys">Keys: 1–4 to answer, Enter for next.</div>
+   </div></div>`;
+  for(const b of st.querySelectorAll(".opt"))b.addEventListener("click",()=>answer(+b.dataset.k));
+  $("prev").addEventListener("click",()=>{quiz.i--;store.set("g1quiz",quiz);renderQ()});
+  $("next").addEventListener("click",next);
+  if(a)$("next").focus();
+}
+function answer(k){
+  const x=byId[quiz.ids[quiz.i]];if(quiz.ans[x.id])return;
+  quiz.ans[x.id]=k;const ok=k===x.c,s=stats[x.id]||{r:0,w:0};
+  ok?s.r++:s.w++;s.last=ok?1:0;stats[x.id]=s;store.set("g1stats",stats);store.set("g1quiz",quiz);renderQ();
+}
+function next(){quiz.i++;store.set("g1quiz",quiz);renderQ();window.scrollTo({top:0})}
+function renderRes(){
+  const part=p=>{const ids=quiz.ids.filter(i=>byId[i].p===p);return{n:ids.length,r:ids.filter(i=>quiz.ans[i]===byId[i].c).length}};
+  const all={n:quiz.ids.length,r:quiz.ids.filter(i=>quiz.ans[i]===byId[i].c).length};
+  const parts=["A","B"].map(p=>({p,...part(p)})).filter(x=>x.n);
+  const pass=parts.every(x=>x.r/x.n>=.8);
+  const wrong=quiz.ids.filter(i=>quiz.ans[i]!==byId[i].c).map(i=>byId[i]);
+  $("stage").innerHTML=`<div class="res"><div class="score">${all.r}<span style="font-size:.45em;color:var(--mute)"> / ${all.n}</span></div>
+  <p class="pass" style="color:${pass?"var(--ok)":"var(--bad)"}">${pass?"Pass":"Not yet"} — ${parts.map(x=>`Part ${x.p}: ${x.r}/${x.n} (${Math.round(x.r/x.n*100)}%)`).join(" · ")}. The real test needs 80% in each part.</p>
+  <div class="nav2"><button class="btn" id="again">New quiz</button>${wrong.length?`<button class="btn ghost" id="redo">Retry the ${wrong.length} I missed</button>`:""}</div>
+  ${wrong.length?`<div class="missed">${wrong.map(x=>`<div><small>${x.p==="A"?"Sign: "+esc(x.cap):esc(x.q)}</small><b>${esc(x.o[x.c-1])}</b>${x.h?`<small>${esc(x.h)}</small>`:""}</div>`).join("")}</div>`:""}</div>`;
+  $("again").addEventListener("click",newQuiz);
+  if(wrong.length)$("redo").addEventListener("click",()=>{quiz={ids:shuffle(wrong.map(x=>x.id)),i:0,ans:{}};store.set("g1quiz",quiz);renderQ()});
+}
+document.addEventListener("keydown",e=>{
+  if($("v-quiz").hidden||!quiz||e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
+  if(/^[1-4]$/.test(e.key)&&quiz.i<quiz.ids.length&&!quiz.ans[quiz.ids[quiz.i]])answer(+e.key);
+  else if(e.key==="Enter"&&quiz.i<quiz.ids.length&&quiz.ans[quiz.ids[quiz.i]]&&e.target.id!=="next"){e.preventDefault();next()}
+});
+$("go").addEventListener("click",newQuiz);
+
+// ---------- study list ----------
+function renderList(){
+  const t=$("q").value.trim().toLowerCase(),set=$("sset").value,hide=$("hide").checked,miss=new Set(missedIds());
+  const rows=Q.filter(x=>(set==="all"||x.p===set||(set==="miss"&&miss.has(x.id)))&&(!t||(x.q+" "+(x.cap||"")+" "+x.o[x.c-1]+" "+x.h).toLowerCase().includes(t)));
+  $("cnt").textContent=rows.length+" questions";
+  $("list").innerHTML=rows.map(x=>{const s=stats[x.id];return `<div class="item${x.p==="A"?"":" nosign"}">${x.p==="A"?pic(x):""}<div><p>${x.p}${x.n}. ${esc(x.p==="A"?x.cap+(x.q.startsWith("What")?"":" — "+x.q):x.q)}</p><div class="a${hide?" hid":""}" tabindex="${hide?0:-1}">${esc(x.o[x.c-1])}</div>${x.h?`<div class="h">${esc(x.h)}</div>`:""}${s?`<div class="h">You: ${s.r} right, ${s.w} wrong</div>`:""}</div></div>`}).join("")||`<p class="note">Nothing matches.</p>`;
+}
+$("list").addEventListener("click",e=>{const a=e.target.closest(".a.hid");if(a)a.classList.remove("hid")});
+$("list").addEventListener("keydown",e=>{const a=e.target.closest(".a.hid");if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();a.classList.remove("hid")}});
+for(const id of["q","sset","hide"])$(id).addEventListener("input",renderList);
+
+// ---------- memory helper ----------
+const shapes=[["P","","Red circle + slash","Prohibited: you may NOT"],["G","","Green circle","Permissive: you MAY"],["D","!","Yellow diamond","Warning: hazard ahead"],["O","!","Orange diamond","Construction zone"],["S","","Octagon","Stop. Always."],["Y","","Down triangle","Yield"],["T","","Orange + red triangle","Slow-moving vehicle"],["BP","KIDS","Pentagon","School zone / crossing"],["W","50","White rectangle","Regulatory: the law"],["N","→","Green rectangle","Directions, routes"],["B","H","Blue","Services: hospital, accessible parking"],["Z","","Diagonal stripes","Hazard; pass on the downward side"]];
+$("shapes").innerHTML=shapes.map(s=>`<div>${sign(s[0],s[1])}<b>${s[2]}</b>${s[3]}</div>`).join("");
+const mem=[
+ ["Distances","Short to long. Hydrant 3, rail 5, following 60, oncoming 150.",[["2 m","behind the streetcar’s rear door"],["3 m","from a fire hydrant"],["5 m","from the nearest rail when a train signal is on"],["30 m","flares for a disabled truck (limit over 60); no U-turn within 30 m of a railway; no passing within 30 m of a crossing"],["60 m","dim your high beams when following; gap between commercial vehicles"],["150 m","dim for oncoming cars; lights on if you can’t see 150 m; no U-turn on a curve or hill with under 150 m of view"]]],
+ ["Demerit points","Full G counts 6-9-15. Novice stops at 9.",[["2 years","points stay on your record"],["6","careless driving (phone crash), passing a stopped school bus"],["9","full G: interview and possible re-exam"],["15","full G: automatic 30-day suspension, back to 7"],["9 (novice)","G1/G2: 60-day suspension, back to 4"]]],
+ ["Alcohol","Novice zero, coach under .05, criminal at .08.",[["0.00%","G1 and G2 drivers"],["< 0.05%","the G driver beside a G1"],["0.08%","impaired under the Criminal Code"],["Time","the only way to sober up"]]],
+ ["Suspensions and impounds","30 days is the default; refusal costs triple.",[["30 days","15 points; 50+ km/h over; novice caught drinking"],["60 days","novice at 9 points"],["90 days","refusing a breath test, on the spot"],["45 days","impound for driving while suspended (Criminal Code)"],["1 year","first impaired-driving conviction"]]],
+ ["Money and paperwork","Thousand for crashes, six days for the Ministry.",[["$1000","report a crash above this (or anyone hurt) — at once"],["up to $1000","passing a stopped school bus"],["$1000–5000","driving while suspended, first offence (HTA)"],["6 days","tell the Ministry of a new name, address or a sale"],["$0","insurance you get from the uninsured vehicle fee"]]],
+ ["Speeds and licence rules","Town 50, highway 80, coach with 4 years.",[["50 km/h","built-up areas unless posted"],["80 km/h","outside towns unless posted"],["3 lengths","following gap at 50 km/h; 2-second rule"],["4 years","driving experience of a G1’s supervisor"],["1 → 3","G2 teen passengers after midnight: 1 in first 6 months, then 3"],["Under 16","passengers whose seat belts are the driver’s job"]]]
+];
+$("mem").innerHTML=mem.map(m=>`<div class="box"><h3>${m[0]}</h3><p class="hook">${m[1]}</p><ul class="facts">${m[2].map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join("")}</ul></div>`).join("");
+const tips=[
+ ["“All of the above” usually wins","It is correct in 13 of the 15 rules questions that offer it. The two exceptions: why you shoulder-check (the blind spot) and driving while suspended under the HTA ($1000–5000 fine only)."],
+ ["Pick the patient answer","Stop, then go when safe. Slow down and yield. Wait for the next exit. Never honk, speed up or force in."],
+ ["Lights: flashing red stops you, flashing amber slows you","Flashing green lets you turn either way or go straight. Flashing blue is a snow plough."],
+ ["Hand signals from the driver’s window","Arm straight out: left. Arm bent up: right. Arm bent down: slowing or stopping."],
+ ["Lane position mirrors the turn","Two-way road: left turn just right of the centre line. One-way road: hug the left side. Right turn: hug the right."],
+ ["Skids and slips","Steer into the skid. Ease off the gas when wheels drop off the edge. First rain after a dry spell is the slipperiest."]
+];
+$("tips").innerHTML=tips.map(t=>`<div class="box"><h3>${t[0]}</h3><p class="hook" style="margin:0">${t[1]}</p></div>`).join("");
+
+// ---------- boot ----------
+quiz=store.get("g1quiz",null);
+if(quiz&&!(quiz.ids||[]).every(i=>byId[i]))quiz=null;
+if(!quiz)newQuiz();else renderQ();
+show(store.get("g1view","quiz"));
+}
+</script>
+</body>
+</html>
