@@ -32,6 +32,7 @@ main{width:min(1100px,100% - 2*max(4vw,16px));margin:auto;padding:24px 0 56px}
 .bar label{font-size:14px;color:var(--mute)}
 .fld{display:grid;gap:4px}
 .fld label{font-size:13px;font-weight:600}
+#v-study .bar{align-items:center}
 select{min-height:44px;font-size:16px;border:2px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:6px 18px;font-weight:800}
 .btn.ghost{background:transparent;color:var(--ink)}
@@ -80,6 +81,10 @@ select{min-height:44px;font-size:16px;border:2px solid var(--line);background:va
 .item .a{color:var(--ok);font-weight:800;margin-top:2px}
 .item .a.hid{color:transparent;background:var(--line);border-radius:6px;cursor:pointer;user-select:none}
 .item .h{font-size:14px;color:var(--mute)}
+.inc{margin:4px 0 2px;padding-left:20px;font-weight:600;font-size:15px;line-height:1.4}
+.inc li{margin:2px 0}
+.inc li::marker{color:var(--ok)}
+.item .a.hid .inc li::marker{color:transparent}
 .chk{display:flex;align-items:center;gap:8px;min-height:44px}
 .chk input{width:20px;height:20px}
 /* memory */
@@ -524,11 +529,18 @@ document.addEventListener("keydown",e=>{
 $("go").addEventListener("click",newQuiz);
 
 // ---------- study list ----------
+// options an "all of the above" / "2 and 3 are correct" answer stands for
+function covers(x){
+  const t=x.o[x.c-1],m=t.match(/^(\d) and (\d) are correct/i);
+  if(m)return [x.o[m[1]-1],x.o[m[2]-1]];
+  if(/\b(all|any)\b.*\babove\b/i.test(t)&&!/none/i.test(t))return x.o.filter((o,i)=>i!==x.c-1);
+  return [];
+}
 function renderList(){
   const t=$("q").value.trim().toLowerCase(),set=$("sset").value,hide=$("hide").checked,miss=new Set(missedIds());
   const rows=Q.filter(x=>(set==="all"||x.p===set||(set==="miss"&&miss.has(x.id)))&&(!t||(x.q+" "+(x.cap||"")+" "+x.o[x.c-1]+" "+x.h).toLowerCase().includes(t)));
   $("cnt").textContent=rows.length+" questions";
-  $("list").innerHTML=rows.map(x=>{const s=stats[x.id];return `<div class="item${x.p==="A"?"":" nosign"}">${x.p==="A"?pic(x):""}<div><p>${x.p}${x.n}. ${esc(x.p==="A"?x.cap+(x.q.startsWith("What")?"":" — "+x.q):x.q)}</p><div class="a${hide?" hid":""}" tabindex="${hide?0:-1}">${esc(x.o[x.c-1])}</div>${x.h?`<div class="h">${esc(x.h)}</div>`:""}${s?`<div class="h">You: ${s.r} right, ${s.w} wrong</div>`:""}</div></div>`}).join("")||`<p class="note">Nothing matches.</p>`;
+  $("list").innerHTML=rows.map(x=>{const s=stats[x.id];return `<div class="item${x.p==="A"?"":" nosign"}">${x.p==="A"?pic(x):""}<div><p>${x.p}${x.n}. ${esc(x.p==="A"?x.cap+(x.q.startsWith("What")?"":" — "+x.q):x.q)}</p><div class="a${hide?" hid":""}" tabindex="${hide?0:-1}">${esc(x.o[x.c-1])}${(l=>l.length?`<ul class="inc">${l.map(o=>`<li>${esc(o)}</li>`).join("")}</ul>`:"")(covers(x))}</div>${x.h?`<div class="h">${esc(x.h)}</div>`:""}${s?`<div class="h">You: ${s.r} right, ${s.w} wrong</div>`:""}</div></div>`}).join("")||`<p class="note">Nothing matches.</p>`;
 }
 $("list").addEventListener("click",e=>{const a=e.target.closest(".a.hid");if(a)a.classList.remove("hid")});
 $("list").addEventListener("keydown",e=>{const a=e.target.closest(".a.hid");if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();a.classList.remove("hid")}});
