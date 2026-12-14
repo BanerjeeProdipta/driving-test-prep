@@ -50,7 +50,7 @@ select{min-height:44px;font-size:16px;border:2px solid var(--line);background:va
 .qtext{font-size:clamp(20px,2.6vw,26px);line-height:1.2;font-weight:800;margin:0 0 16px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;font-size:16px;line-height:1.35}
-.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--y);background:color-mix(in srgb,var(--y) 8%,transparent)}
 .opt .k{flex:none;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-weight:800;background:var(--line);font-size:14px}
 .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
 .opt.right .k{background:var(--ok);color:#fff}
@@ -84,12 +84,14 @@ select{min-height:44px;font-size:16px;border:2px solid var(--line);background:va
 .chk input{width:20px;height:20px}
 /* memory */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+#mem{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:700px){#mem{grid-template-columns:minmax(0,1fr)}}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .box h3{margin:0 0 4px;font-size:21px;line-height:1.15}
 .box .hook{color:var(--mute);font-size:15px;margin:0 0 10px}
 .facts{list-style:none;margin:0;padding:0}
-.facts li{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:12px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
-.facts b{font-size:19px;font-weight:800;white-space:nowrap}
+.facts li{display:grid;grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:12px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
+.facts b{font-size:19px;font-weight:800;line-height:1.3}
 .shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:16px}
 .shapes div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:15px}
 .shapes svg{width:72px;height:72px;display:block;margin:0 auto 6px}
@@ -99,9 +101,10 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:8px 0 14px}
 @media(max-width:620px){.qcard{grid-template-columns:minmax(0,1fr)}.signbox img{max-width:170px}}
 /* motion */
 button,.opt,.btn,nav button,select,.item,.box,.shapes div{transition:transform .15s ease,background-color .2s,border-color .2s,color .2s,box-shadow .2s,opacity .2s}
-.btn:not(:disabled):hover,nav button:hover{transform:translateY(-1px)}
+.btn:not(:disabled):hover{background:var(--y);border-color:var(--y);color:#16181b}
+nav button[aria-pressed=false]:hover{border-color:var(--y);color:var(--y)}
+select:hover{border-color:var(--y)}
 .btn:not(:disabled):active,nav button:active,.opt:not(:disabled):active{transform:scale(.97)}
-.opt:hover:not(:disabled){transform:translateX(3px)}
 .opt:hover:not(:disabled) .k{background:var(--y);color:#16181b}
 .k{transition:background-color .2s,color .2s,transform .2s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -121,7 +124,7 @@ button,.opt,.btn,nav button,select,.item,.box,.shapes div{transition:transform .
 .res{animation:rise .35s ease both}
 .missed div{animation:rise .3s ease both}
 .view:not([hidden]){animation:rise .25s ease both}
-.item:hover,.box:hover,.shapes div:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgb(0 0 0/.12)}
+.item:hover,.box:hover,.shapes div:hover{border-color:var(--y)}
 .item .a{transition:color .25s,background-color .25s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
@@ -542,7 +545,7 @@ const mem=[
  ["Money and paperwork","Thousand for crashes, six days for the Ministry.",[["$1000","report a crash above this (or anyone hurt) — at once"],["up to $1000","passing a stopped school bus"],["$1000–5000","driving while suspended, first offence (HTA)"],["6 days","tell the Ministry of a new name, address or a sale"],["$0","insurance you get from the uninsured vehicle fee"]]],
  ["Speeds and licence rules","Town 50, highway 80, coach with 4 years.",[["50 km/h","built-up areas unless posted"],["80 km/h","outside towns unless posted"],["3 lengths","following gap at 50 km/h; 2-second rule"],["4 years","driving experience of a G1’s supervisor"],["1 → 3","G2 teen passengers after midnight: 1 in first 6 months, then 3"],["Under 16","passengers whose seat belts are the driver’s job"]]]
 ];
-$("mem").innerHTML=mem.map(m=>`<div class="box"><h3>${m[0]}</h3><p class="hook">${m[1]}</p><ul class="facts">${m[2].map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join("")}</ul></div>`).join("");
+$("mem").innerHTML=mem.map(m=>`<div class="box"><h3>${m[0]}</h3><p class="hook">${m[1]}</p><ul class="facts">${m[2].map(f=>`<li><b>${f[0].replace(/^(up to) /,"$1&nbsp;")}</b><span>${f[1]}</span></li>`).join("")}</ul></div>`).join("");
 const tips=[
  ["“All of the above” usually wins","It is correct in 13 of the 15 rules questions that offer it. The two exceptions: why you shoulder-check (the blind spot) and driving while suspended under the HTA ($1000–5000 fine only)."],
  ["Pick the patient answer","Stop, then go when safe. Slow down and yield. Wait for the next exit. Never honk, speed up or force in."],
