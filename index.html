@@ -45,7 +45,7 @@ select{min-height:44px;font-size:16px;border:2px solid var(--line);background:va
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,32px);display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
 .qcard.nosign{grid-template-columns:minmax(0,1fr)}
 .signbox{display:grid;justify-items:center;gap:8px}
-.signbox img{width:100%;max-width:220px;height:auto;aspect-ratio:1;background:#fff;border-radius:12px;padding:8px}
+.signbox img{width:100%;max-width:220px;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;padding:8px}
 .cap{font-size:14px;color:var(--mute);text-align:center}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--y);color:#16181b;margin-bottom:8px}
 .qtext{font-size:clamp(20px,2.6vw,26px);line-height:1.2;font-weight:800;margin:0 0 16px}
@@ -75,7 +75,7 @@ select{min-height:44px;font-size:16px;border:2px solid var(--line);background:va
 .list{display:grid;gap:10px;margin-top:14px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
 .item.nosign{grid-template-columns:minmax(0,1fr)}
-.item img{width:72px;height:72px;background:#fff;border-radius:8px;padding:3px}
+.item img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
 .svgsign{display:block;width:100%;max-width:220px;aspect-ratio:1;background:#fff;border-radius:12px;padding:8px}
 .svgsign svg{width:100%;height:100%;display:block}
 .item .svgsign{width:72px;height:72px;padding:3px;border-radius:8px}
@@ -141,7 +141,7 @@ select:hover{border-color:var(--y)}
 <body>
 <header>
   <div class="top">
-    <h1>Ontario G1 practice<small><span>200 book + 53 extra questions</span><span>Pass mark 16 of 20 per part</span></small></h1>
+    <h1>Ontario G1 practice<small><span>200 book + 54 extra questions</span><span>Pass mark 16 of 20 per part</span></small></h1>
     <nav aria-label="Mode">
       <button id="t-quiz" data-v="quiz" aria-pressed="true">Quiz</button>
       <button id="t-study" data-v="study" aria-pressed="false">Study list</button>
@@ -429,20 +429,20 @@ const B=[
 const C=[
 ["X","","White X-shaped sign with red border (crossbuck)","",["Railway crossing: slow down, look both ways and be ready to stop","Intersection ahead","Do not enter","Hospital zone"],1,"The X stands at the crossing itself. The yellow diamond with tracks only warns that one is coming."],
 ["S4","","STOP sign with an “ALL-WAY” tab underneath","",["Only you must stop","All traffic approaching the intersection must stop","Stop only during rush hour","Stop only if pedestrians are present"],2,"All-way stop: whoever stopped first goes first. If two stop together, the one on the right goes."],
-["DT","curve~40 km/h","Yellow curve sign with a yellow “40 km/h” tab below","",["The new legal speed limit","The safe speed for the curve in good conditions","The minimum speed on the curve","The speed limit for trucks only"],2,"Yellow means advice. Only white speed signs set the legal limit."],
+["DT","curve~40 km/h","Yellow curve sign with a yellow “60 km/h” tab below","",["The new legal speed limit","The safe speed for the curve in good conditions","The minimum speed on the curve","The speed limit for trucks only"],2,"Yellow means advice. Only white speed signs set the legal limit."],
 ["D","roundabout","Yellow diamond, circle of arrows","",["Roundabout ahead","Road under repair","U-turns allowed","Traffic signal ahead"],1,"Slow down and yield to traffic already in the roundabout."],
-["W","COMMUNITY|SAFETY|ZONE","White sign: “COMMUNITY SAFETY ZONE”","",["Neighbourhood watch area","Fines for traffic offences are increased in this zone","Police station ahead","Parking for residents only"],2],
+["W","COMMUNITY|SAFETY|ZONE","White sign: “COMMUNITY SAFETY ZONE — FINES INCREASED”","",["Neighbourhood watch area","Fines for traffic offences are increased in this zone","Police station ahead","Parking for residents only"],2],
 ["W","FINES|DOUBLED|WHEN|WORKERS|PRESENT","White sign: “FINES DOUBLED WHEN WORKERS PRESENT”","",["Speeding fines are doubled in this construction zone while workers are there","Parking fines are doubled","All fines are doubled at night","Workers may hand out fines"],1],
-["PX","","White sign with a walking person: “STOP FOR PEDESTRIANS”","",["Pedestrian crossover: stop and wait until pedestrians have completely crossed the road","Slow down; pedestrians must wait for you","Pedestrians must stop for cars","Sidewalk closed"],1,"At a crossover you wait for the whole road to clear, not just your half."],
-["OW","","Black-and-white “ONE WAY” sign with an arrow","",["Traffic may travel only in the direction of the arrow","You must turn in the direction of the arrow","Detour ahead","Passing lane ahead"],1],
-["W","LEFT LANE|MUST|TURN LEFT","White sign: “LEFT LANE MUST TURN LEFT”","",["The left lane is for passing","If you are in the left lane, you must turn left","Left turns are not allowed","The left lane ends"],2],
+["PX","","White sign with a black X and “PEDESTRIAN”, “STOP FOR PEDESTRIANS” plate below","",["Pedestrian crossover: stop and wait until pedestrians have completely crossed the road","Slow down; pedestrians must wait for you","Pedestrians must stop for cars","Sidewalk closed"],1,"At a crossover you wait for the whole road to clear, not just your half."],
+["OW","","Black sign with a white arrow pointing right","",["Traffic may travel only in the direction of the arrow","You must turn in the direction of the arrow","Detour ahead","Passing lane ahead"],1],
+["W","LEFT LANE|MUST|TURN LEFT","“LEFT LANE” plate above a black sign with a left-turn arrow","",["The left lane is for passing","If you are in the left lane, you must turn left","Left turns are not allowed","The left lane ends"],2],
 ["W","MAXIMUM|100","White sign: “MAXIMUM 100”","",["Recommended speed 100 km/h","Minimum speed 100 km/h","The highest speed allowed is 100 km/h, in good conditions","Speed limit for trucks only"],3,"A white speed sign is the legal limit. Drive slower when conditions are poor."],
-["O","flagger","Orange diamond, traffic control person with a flag","",["Traffic control person ahead: slow down and obey their signals","Flag race ahead","Border crossing ahead","Fire hall ahead"],1],
-["TCP","","Construction worker holding a STOP paddle","What must you do?",["Slow down and pass carefully","Stop and wait until the worker turns the paddle to SLOW","Stop, then go when it looks clear","Honk and go"],2,"A traffic control person’s paddle is the law, like a stop sign that changes."],
+["O","flagger","Orange diamond, person holding a STOP paddle","",["Traffic control person ahead: slow down and obey their signals","Flag race ahead","Border crossing ahead","Fire hall ahead"],1],
+["TCP","","Hand-held STOP paddle, shown by a traffic control person","What must you do?",["Slow down and pass carefully","Stop and wait until the worker turns the paddle to SLOW","Stop, then go when it looks clear","Honk and go"],2,"A traffic control person’s paddle is the law, like a stop sign that changes."],
 ["AB","","Flashing arrow board pointing right, in a work zone","",["Lane closed ahead: move into the lane the arrow points to when safe","Detour to the right","Right turn only","Rest area on the right"],1],
-["O","DETOUR|→","Orange sign: “DETOUR” with an arrow","",["Road closed ahead; follow the detour route","Optional scenic route","Truck route","One-way street"],1],
+["O","DETOUR|→","Orange sign: “DETOUR D-1”","",["Road closed ahead; follow the detour route","Optional scenic route","Truck route","One-way street"],1],
 ["D","ped","Yellow diamond, person walking","",["No pedestrians","Pedestrian crossing ahead: watch for people crossing","Sidewalk ahead","Hiking trail"],2],
-["P","P","Red circle, slash over “P”","",["No parking","Parking allowed","No passing","No stopping at any time"],1,"No parking still lets you stop briefly to load or unload passengers."],
+["P","P","Red circle, slash over “P”, arrows both ways","",["No parking","Parking allowed","No passing","No stopping at any time"],1,"No parking still lets you stop briefly to load or unload passengers."],
 ["B","pump","Blue sign, fuel pump","",["Gas station ahead (service sign)","No gas stations","Hazardous materials route","Electric charging only"],1,"Blue = services."]
 ];
 // Extra practice, rules: [question, options, correct, hint?]
@@ -482,7 +482,8 @@ const D=[
 ["When you are behind a snowplough, you should:",["Pass it on the right","Stay well back and not pass unless it is safe","Follow closely to use its cleared path","Flash your lights"],2],
 ["If you cannot see a truck driver’s face in their side mirror:",["They can see you","You are in their blind spot and they cannot see you","You are at a safe distance","They are slowing down"],2],
 ["A large truck is making a right turn and swings left first. You should:",["Pass it on the right","Stay back and not squeeze in on its right side","Sound your horn","Pass quickly on the left"],2],
-["A pedestrian with a white cane or guide dog is crossing. You should:",["Honk to warn them","Stop and let them cross","Drive around them","Flash your lights"],2]
+["A pedestrian with a white cane or guide dog is crossing. You should:",["Honk to warn them","Stop and let them cross","Drive around them","Flash your lights"],2],
+["When parking uphill on a road with a curb, which way should you turn your front wheels?",["Towards the curb (right)","Away from the curb (left)","Keep them straight","Either direction"],2,"Uphill with a curb: away, so if the car rolls back the front tire stops against the curb. Downhill, or uphill with no curb: toward the edge of the road."]
 ];
 const signHints={10:"Red circle = prohibited. This one bans the bus-and-cars side by side: passing.",13:"Green circle = permitted (what you MAY do).",44:"Red circle = prohibited (what you may NOT do).",68:"Stripes slope down toward the safe side, like water running off.",53:"Down = slow/stop. Up = right. Straight out = left.",55:"Down = slow/stop. Up = right. Straight out = left.",72:"Down = slow/stop. Up = right. Straight out = left.",34:"Orange triangle with red edge = farm tractors and other slow vehicles.",22:"Upside-down triangle = yield.",52:"Arrow over the number = the limit is coming up ahead."};
 
@@ -505,15 +506,10 @@ function txt(g,fill,y0=100,max=26){
   const L=g.split("|"),n=L.length,lh=n>2?22:n>1?30:0;
   return L.map((l,i)=>{const fs=Math.min(n>1?(n>2?22:28):56,Math.floor(150/Math.max(l.length*.72,1)),max*2.2);return `<text x="100" y="${y0+(i-(n-1)/2)*lh}" font-size="${fs}" fill="${fill}" text-anchor="middle" dominant-baseline="central" font-weight="800" font-family="Overpass,Arial,sans-serif">${esc(l)}</text>`}).join("");
 }
-const ped=(fill,x=0,y=0,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})" transform-origin="100 100"><g fill="none" stroke="${fill}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M102 76 L96 114"/><path d="M96 114 L82 146"/><path d="M96 114 L106 130 L118 146"/><path d="M100 84 L84 106"/><path d="M100 84 L116 102"/></g><circle cx="104" cy="60" r="10" fill="${fill}"/></g>`;
 function glyph(g,fill){
   if(g==="light")return `<rect x="84" y="58" width="32" height="84" rx="6" fill="#111"/><circle cx="100" cy="74" r="9" fill="#e33"/><circle cx="100" cy="100" r="9" fill="#fc3"/><circle cx="100" cy="126" r="9" fill="#2c5"/>`;
   if(g==="stopahead")return `<path d="M100 56v26" stroke="#111" stroke-width="8"/><path d="M88 66l12-14 12 14" fill="none" stroke="#111" stroke-width="8"/><polygon points="88,96 112,96 128,112 128,136 112,152 88,152 72,136 72,112" fill="#d7262e"/>`;
   if(g==="bar")return `<rect x="52" y="88" width="96" height="24" fill="#fff"/>`;
-  if(g==="ped")return ped(fill);
-  if(g==="flagger")return `<g fill="none" stroke="${fill}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M88 76 V112"/><path d="M88 112 L78 146"/><path d="M88 112 L98 146"/><path d="M88 84 L74 104"/><path d="M88 84 L116 94"/></g><circle cx="88" cy="60" r="10" fill="${fill}"/><path d="M118 56 V132" stroke="${fill}" stroke-width="4"/><polygon points="118,56 146,64 118,76" fill="${fill}"/>`;
-  if(g==="roundabout")return [90,210,330].map(a=>{const r=40,P=d=>{const t=d*Math.PI/180;return[100+r*Math.cos(t),100-r*Math.sin(t)]},[x0,y0]=P(a),[x1,y1]=P(a+75),t=(a+75)*Math.PI/180,tx=-Math.sin(t),ty=-Math.cos(t),nx=Math.cos(t),ny=-Math.sin(t),f=n=>n.toFixed(1);return `<path d="M${f(x0)} ${f(y0)} A${r} ${r} 0 0 0 ${f(x1)} ${f(y1)}" fill="none" stroke="${fill}" stroke-width="10"/><polygon points="${f(x1+tx*16)},${f(y1+ty*16)} ${f(x1+nx*13)},${f(y1+ny*13)} ${f(x1-nx*13)},${f(y1-ny*13)}" fill="${fill}"/>`}).join("");
-  if(g==="pump")return `<rect x="62" y="52" width="54" height="94" rx="6" fill="${fill}"/><rect x="71" y="63" width="36" height="26" rx="3" fill="#1756a8"/><rect x="52" y="140" width="74" height="12" rx="3" fill="${fill}"/><path d="M116 72 H128 Q136 72 136 80 V128 Q136 136 128 136 Q122 136 122 128 V108" fill="none" stroke="${fill}" stroke-width="6" stroke-linecap="round"/><path d="M136 80 L146 70" stroke="${fill}" stroke-width="6" stroke-linecap="round"/>`;
   return g?txt(g,fill):"";
 }
 function sign(shape,g){
@@ -536,19 +532,13 @@ function sign(shape,g){
     case"C":return w(`<rect x="20" y="30" width="160" height="140" fill="#ffc72c" stroke="#111" stroke-width="5"/>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>(r+c)%2?`<rect x="${20+c*40}" y="${30+r*35}" width="40" height="35" fill="#111"/>`:"").join("")).join("")}<rect x="60" y="80" width="80" height="40" fill="#ffc72c"/>${txt("→","#111",100)}`);
     case"Z":return w(`<defs><clipPath id="zc"><rect x="60" y="10" width="80" height="180"/></clipPath></defs><rect x="60" y="10" width="80" height="180" fill="#ffc72c" stroke="#111" stroke-width="4"/><g clip-path="url(#zc)">${[0,1,2,3,4,5,6].map(i=>`<polygon points="40,${i*40-30} 160,${i*40+10} 160,${i*40+30} 40,${i*40-10}" fill="#111"/>`).join("")}</g>`);
     case"H":{const arm=g==="out"?"M78 104 H14":g==="up"?"M78 104 H40 V44":"M78 104 H40 V164";return w(`<rect x="70" y="60" width="120" height="90" rx="16" fill="#9aa1aa"/><rect x="80" y="70" width="60" height="38" rx="6" fill="#cfe3f4"/><circle cx="96" cy="150" r="18" fill="#111"/><circle cx="168" cy="150" r="18" fill="#111"/><path d="${arm}" fill="none" stroke="#e0a77a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`)}
-    case"X":return w(`<g transform="rotate(40 100 100)"><rect x="8" y="82" width="184" height="36" fill="#fff" stroke="#d7262e" stroke-width="6"/></g><g transform="rotate(-40 100 100)"><rect x="8" y="82" width="184" height="36" fill="#fff" stroke="#d7262e" stroke-width="6"/></g>`);
-    case"S4":return w(`<polygon points="70,4 130,4 172,46 172,106 130,148 70,148 28,106 28,46" fill="#d7262e" stroke="#fff" stroke-width="5"/>${txt("STOP","#fff",76,20)}<rect x="46" y="154" width="108" height="40" rx="4" fill="#fff" stroke="#d7262e" stroke-width="4"/>${txt("ALL-WAY","#d7262e",174,9)}`);
-    case"DT":{const[s,t]=g.split("~");return w(`<rect x="55" y="21" width="90" height="90" rx="8" transform="rotate(45 100 66)" fill="#ffc72c" stroke="#111" stroke-width="4"/>${s==="curve"?`<path d="M88 104 V78 Q88 52 112 52" fill="none" stroke="#111" stroke-width="9"/><polygon points="110,38 130,52 110,66" fill="#111"/>`:txt(s,"#111",66)}<rect x="44" y="142" width="112" height="50" rx="6" fill="#ffc72c" stroke="#111" stroke-width="4"/>${txt(t,"#111",167,10)}`)}
-    case"OW":return w(`<rect x="8" y="60" width="184" height="80" rx="6" fill="#111"/><polygon points="20,86 140,86 140,72 184,100 140,128 140,114 20,114" fill="#fff"/><text x="78" y="100" font-size="17" fill="#111" text-anchor="middle" dominant-baseline="central" font-weight="800" font-family="Overpass,Arial,sans-serif">ONE WAY</text>`);
-    case"AB":{const d=[];for(let x=30;x<=142;x+=16)d.push([x,100]);d.push([160,100]);for(let i=1;i<=3;i++)d.push([160-i*14,100-i*14],[160-i*14,100+i*14]);return w(`<rect x="10" y="45" width="180" height="110" rx="8" fill="#111"/>${d.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#ffc72c"/>`).join("")}`)}
-    case"PX":return w(`<rect x="24" y="6" width="152" height="188" rx="10" fill="#fff" stroke="#111" stroke-width="5"/>${txt("STOP FOR","#111",32,12)}${ped("#111",0,4,.82)}${txt("PEDESTRIANS","#111",170,9)}`);
-    case"TCP":return w(`<path d="M64 98 V188" stroke="#666" stroke-width="6"/><polygon points="47,22 81,22 105,46 105,80 81,104 47,104 23,80 23,46" fill="#d7262e" stroke="#fff" stroke-width="4"/><text x="64" y="63" font-size="24" fill="#fff" text-anchor="middle" dominant-baseline="central" font-weight="800" font-family="Overpass,Arial,sans-serif">STOP</text><g fill="none" stroke="#111" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M140 138 L130 186"/><path d="M146 138 L156 186"/><path d="M136 104 L68 128"/></g><rect x="124" y="92" width="34" height="52" rx="6" fill="#ff7a00"/><path d="M128 104 H154 M128 120 H154" stroke="#ff0" stroke-width="4"/><circle cx="141" cy="74" r="12" fill="#e0a77a"/><path d="M127 72 A14 14 0 0 1 155 72 Z" fill="#ff7a00"/>`);
     case"BUS":return w(`<rect x="40" y="60" width="150" height="92" rx="10" fill="#ffc72c" stroke="#111" stroke-width="4"/><rect x="54" y="72" width="120" height="30" fill="#2d3640"/><circle cx="70" cy="160" r="14" fill="#111"/><circle cx="160" cy="160" r="14" fill="#111"/><circle cx="50" cy="66" r="7" fill="#e33"/><circle cx="180" cy="66" r="7" fill="#e33"/><polygon points="12,104 26,90 40,90 40,134 26,134 12,120" fill="#d7262e"/><text x="27" y="113" font-size="10" fill="#fff" text-anchor="middle" font-weight="800">STOP</text>`);
   }
   return "";
 }
 
-const pic=x=>x.p==="C"?`<span class="svgsign" role="img" aria-label="${esc(x.cap)}">${sign(x.shape,x.glyph)}</span>`:`<img src="signs/a${String(x.n).padStart(2,"0")}.jpg" alt="${esc(x.cap)}" width="240" height="240" decoding="async">`;
+const drawnOnly=new Set(["C6"]); // no public-domain drawing of the real sign; drawn instead
+const pic=x=>x.p==="C"&&drawnOnly.has(x.id)?`<span class="svgsign" role="img" aria-label="${esc(x.cap)}">${sign(x.shape,x.glyph)}</span>`:`<img src="signs/${x.p==="C"?"extra/c":"a"}${String(x.n).padStart(2,"0")}.${x.p==="C"?"svg":"jpg"}" alt="${esc(x.cap)}" width="240" height="240" decoding="async">`;
 
 // ---------- views ----------
 const $=id=>document.getElementById(id);

@@ -21,3 +21,5 @@ npx serve .
 ## Credits
 
 The sign images in `signs/` are cropped from the *Driver's Handbook Study Guide* by Budget Publishing Co., and the questions follow that guide.
+
+The extra-practice sign images in `signs/extra/` are public-domain drawings of the official Ontario (OTM) and Canadian (MUTCDC) signs from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:SVG_road_signs_of_Ontario): Ra-1 + Ra-1t, Wa-3R + Wa-7t, Wa-39, Rc-9, Ra-4 + Ra-4t, Rb-21, Rb-41 + Rb-41t, Rb-1, TC-21, TC-22, TC-12R, TC-10, Wc-7, Rb-51, MUTCDC RA-6 and the Canada gas station sign. Signs with a plate are stacked into one file.
